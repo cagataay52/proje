@@ -42,7 +42,7 @@ function autoScaleText() {
             let maxFont = 100; 
             if(el.classList.contains('team-name')) maxFont = 75; 
             if(el.classList.contains('out-sd-title')) maxFont = 65;
-            if(parent.classList.contains('hw-name')) maxFont = 42; // Yeni liste tasarımına uygun boyut
+            if(parent.classList.contains('hw-name')) maxFont = 45; 
             if(el.classList.contains('out-mg-venue')) maxFont = 26; 
             if(el.classList.contains('pc-name')) maxFont = 26; 
 
@@ -59,7 +59,7 @@ function autoScaleText() {
 }
 
 // ==========================================
-// 3. BAĞLANTI FONKSİYONLARI (KİLİTLENMEZ)
+// 3. BAĞLANTI (BINDING) FONKSİYONLARI 
 // ==========================================
 function bindText(inputId, targetClass, isUpper = true, isHtml = false) {
     const input = document.getElementById(inputId);
@@ -105,6 +105,7 @@ function bindImage(inputId, targetSelector, isBackground = false) {
                 }
             }
         };
+
         reader.readAsDataURL(file);
     });
 }
@@ -112,6 +113,7 @@ function bindImage(inputId, targetSelector, isBackground = false) {
 // ==========================================
 // 4. BÜTÜN MODÜLLERİN VERİ BAĞLANTILARI (1-17)
 // ==========================================
+
 bindText('mg-home-name', '.out-mg-home-name'); bindText('mg-away-name', '.out-mg-away-name');
 bindText('mg-time', '.out-mg-time', false); bindText('mg-venue', '.out-mg-venue');
 bindImage('mg-home-logo', '.out-mg-home-logo'); bindImage('mg-away-logo', '.out-mg-away-logo'); bindImage('mg-bg', '.out-mg-bg', true);
@@ -152,13 +154,16 @@ window.kLogoCached = "https://media.api-sports.io/football/teams/9.png";
 bindImage('k-logo', '.out-k-main-logo'); bindImage('k-bg', '.out-k-bg', true); 
 const positions433 = ['GK', 'RB', 'CB', 'CB', 'LB', 'CDM', 'CM', 'CM', 'RW', 'ST', 'LW'];
 const layout433 = [[8, 9, 10], [5, 6, 7], [1, 2, 3, 4], [0]]; 
+
 const kLineupInput = document.getElementById('k-lineup');
 if(kLineupInput) {
     kLineupInput.addEventListener('input', function(e) {
         const pitch = document.getElementById('out-k-lineup-pitch'); 
         if(!pitch) return;
         pitch.innerHTML = ''; 
+        
         const players = e.target.value.split('\n').map(p => p.trim()).filter(p => p !== '');
+        
         layout433.forEach(rowIndices => {
             const rowDiv = document.createElement('div');
             rowDiv.className = 'kadro-row';
@@ -167,10 +172,10 @@ if(kLineupInput) {
                     const pos = positions433[index];
                     const isPrimary = (index === 0 || index > 7); 
                     const card = document.createElement('div'); 
-                    card.className = `glass-panel player-card-vertical ${isPrimary ? 'glow-border' : ''}`;
+                    card.className = `glass-panel player-card-vertical ${isPrimary ? 'glow-edge' : ''}`;
                     card.innerHTML = `
                         <div class="pc-logo-container"><img src="${window.kLogoCached}" class="out-k-logo"></div>
-                        <div class="name-box"><span class="pc-name auto-scale-text">${players[index].toUpperCase()}</span></div>
+                        <div class="name-box" style="height:35px;"><span class="pc-name auto-scale-text">${players[index].toUpperCase()}</span></div>
                         <div class="pc-meta"><b>${index + 1}</b> ${pos}</div>
                     `;
                     rowDiv.appendChild(card);
@@ -235,7 +240,7 @@ if (hwCountInput) {
 }
 
 // ==========================================
-// 5. OTOMATİK KAYIT
+// 5. OTOMATİK KAYIT SİSTEMİ
 // ==========================================
 const savedData = JSON.parse(localStorage.getItem('skoragi_data')) || {};
 document.querySelectorAll('input[type="text"], input[type="number"], textarea').forEach(el => {
@@ -272,13 +277,14 @@ function downloadTpl(elementId, fileName) {
 
     const originalTransform = card.style.transform;
 
+    // Görünmez Render Odası (Gerçek Boyutta)
     const renderRoom = document.createElement('div');
     renderRoom.style.position = 'fixed';
     renderRoom.style.top = '0';
     renderRoom.style.left = '-15000px'; 
     renderRoom.style.width = '1080px';
     renderRoom.style.height = elementId === 'tpl-reels' ? '1920px' : '1350px';
-    renderRoom.style.backgroundColor = '#050505'; 
+    renderRoom.style.backgroundColor = '#0a0a0f'; // Camın mavileşmesini önleyen derin karanlık renk
     document.body.appendChild(renderRoom);
 
     card.style.transform = 'none';
