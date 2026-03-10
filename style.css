@@ -29,53 +29,47 @@ body { background-color: var(--gray); color: var(--text); font-family: 'Montserr
 .module-preview { width: 65%; display: flex; justify-content: center; align-items: center; padding: 40px; background: radial-gradient(circle at center, rgba(255,255,255,0.03) 0%, transparent 100%); }
 
 /* 🚨 1080x1350 KART YAPISI 🚨 */
-.preview-wrapper { width: 360px; height: 450px; position: relative; box-shadow: 0 25px 60px rgba(0,0,0,0.8); overflow: hidden; border-radius: 4px;} 
-.match-card { width: 1080px; height: 1350px; background-color: var(--dark); position: absolute; top: 0; left: 0; transform: scale(0.33333); transform-origin: top left; overflow: hidden; backface-visibility: hidden; border: 2px solid rgba(255,255,255,0.05);}
-.preview-wrapper.reels-wrapper { width: 253px; height: 450px; } 
-.match-card.tpl-reels { width: 1080px; height: 1920px; transform: scale(0.234375); }
+.preview-wrapper { width: 360px; height: 450px; position: relative; box-shadow: 0 25px 60px rgba(0,0,0,0.9); overflow: hidden; border-radius: 8px;} 
+.match-card { width: 1080px; height: 1350px; background-color: var(--dark); position: absolute; top: 0; left: 0; transform: scale(0.33333); transform-origin: top left; overflow: hidden; backface-visibility: hidden;}
 
-/* 💎 PREMIUM GLASSMORPHISM (MAVİLEŞME YAPMAZ) 💎 */
+/* 💎 YENİ NESİL PREMIUM GLASSMORPHISM 💎 */
 .glass-panel {
-    background: linear-gradient(135deg, rgba(25,25,30,0.8) 0%, rgba(10,10,15,0.9) 100%); 
-    backdrop-filter: blur(25px);
-    -webkit-backdrop-filter: blur(25px);
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    border-top: 1px solid rgba(255, 255, 255, 0.25);
-    border-left: 1px solid rgba(255, 255, 255, 0.15);
-    box-shadow: 0 30px 60px rgba(0, 0, 0, 0.8), inset 0 2px 10px rgba(255,255,255,0.05);
-    border-radius: 35px;
+    background: linear-gradient(135deg, rgba(30, 30, 40, 0.7) 0%, rgba(10, 10, 15, 0.9) 100%); 
+    backdrop-filter: blur(30px);
+    -webkit-backdrop-filter: blur(30px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    box-shadow: 0 25px 50px rgba(0, 0, 0, 0.8), inset 0 0 20px rgba(255,255,255,0.02);
+    border-radius: 40px;
     z-index: 10;
 }
 
-/* Küçük Cam Kapsüller (Hap Görünümü) */
+/* Küçük Şık Kapsüller */
 .glass-pill {
-    background: linear-gradient(135deg, rgba(20,20,25,0.85) 0%, rgba(5,5,10,0.95) 100%);
-    backdrop-filter: blur(20px);
-    border: 1px solid rgba(255,255,255,0.1);
-    border-top: 1px solid rgba(255,255,255,0.25);
+    background: linear-gradient(135deg, rgba(40,40,50,0.7) 0%, rgba(15,15,20,0.9) 100%);
+    backdrop-filter: blur(25px);
+    border: 1px solid rgba(255,255,255,0.08);
     box-shadow: 0 15px 35px rgba(0,0,0,0.7);
     border-radius: 100px;
-    padding: 15px 50px;
-    display: inline-flex;
-    justify-content: center;
-    align-items: center;
+    display: inline-flex; justify-content: center; align-items: center;
 }
 
-.bg-layer { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background-size: cover; background-position: center; opacity: 0.35; mix-blend-mode: luminosity; z-index: 0;}
+/* Edge Lighting (İnce kenar parlamaları - Tasarımı Lüks Yapan Detay) */
+.glow-edge { border-top: 1px solid rgba(255,255,255,0.3) !important; border-left: 1px solid rgba(255,255,255,0.15) !important; }
+
+.bg-layer { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background-size: cover; background-position: center; opacity: 0.3; mix-blend-mode: luminosity; z-index: 0;}
 .glass-orb { position: absolute; border-radius: 50%; z-index: 1; pointer-events: none;}
-.orb-top { width: 1200px; height: 1200px; top: -400px; left: -300px; background: radial-gradient(circle, var(--bg-grad-1) 0%, transparent 60%); opacity: 0.75;}
-.orb-bottom { width: 1000px; height: 1000px; bottom: -200px; right: -200px; background: radial-gradient(circle, var(--primary-dim) 0%, transparent 60%); opacity: 0.75;}
+.orb-top { width: 1200px; height: 1200px; top: -400px; left: -300px; background: radial-gradient(circle, var(--bg-grad-1) 0%, transparent 60%); opacity: 0.8;}
+.orb-bottom { width: 1000px; height: 1000px; bottom: -200px; right: -200px; background: radial-gradient(circle, var(--primary-dim) 0%, transparent 60%); opacity: 0.8;}
 
 /* ALTIN ORAN DÜZENİ */
-.card-layout { position: absolute; top: 0; left: 0; width: 100%; height: 100%; display: flex; flex-direction: column; justify-content: space-between; padding: 120px 80px; z-index: 10;}
+.card-layout { position: absolute; top: 0; left: 0; width: 100%; height: 100%; display: flex; flex-direction: column; justify-content: space-between; padding: 100px 60px; z-index: 10;}
 .layout-top { display: flex; justify-content: center; align-items: center; width: 100%; height: 180px;}
 .layout-center { display: flex; flex: 1; align-items: center; justify-content: center; width: 100%;}
 .layout-bottom { display: flex; justify-content: center; align-items: center; width: 100%; height: 180px;}
 
-/* KUSURSUZ SİMETRİ (GRID) */
-.match-grid { display: grid; grid-template-columns: 1.3fr auto 1.3fr; align-items: center; justify-items: center; width: 100%; gap: 30px;}
-.team-col { display: flex; flex-direction: column; align-items: center; gap: 30px; width: 100%; min-width: 0;}
-.score-col { display: flex; justify-content: center; align-items: center; padding: 0 20px;}
+.match-grid { display: grid; grid-template-columns: 1.3fr auto 1.3fr; align-items: center; justify-items: center; width: 100%; gap: 40px;}
+.team-col { display: flex; flex-direction: column; align-items: center; gap: 30px; width: 100%; min-width: 0; z-index: 12;}
+.score-col { display: flex; justify-content: center; align-items: center; padding: 0 30px; z-index: 11;}
 
 .row-layout { display: flex; flex-direction: row; justify-content: center; align-items: center; width: 100%;}
 .col-layout { display: flex; flex-direction: column; justify-content: center; align-items: center;}
@@ -83,41 +77,44 @@ body { background-color: var(--gray); color: var(--text); font-family: 'Montserr
 
 /* GÖRSEL VE YAZI ZIRHLARI */
 .name-box { width: 100%; max-width: 450px; height: 80px; display: flex; justify-content: center; align-items: center; overflow: hidden; }
-.team-name { font-family: 'Barlow', sans-serif; font-weight: 900; color: #fff; text-shadow: 0 10px 20px rgba(0,0,0,0.8); text-align: center; white-space: nowrap;}
+.team-name { font-family: 'Barlow', sans-serif; font-weight: 900; color: #fff; text-shadow: 0 10px 20px rgba(0,0,0,0.9); text-align: center; white-space: nowrap;}
 
-/* YENİ NESİL FLOATING LOGOLAR */
-.logo-box { width: 300px; height: 300px; display: flex; justify-content: center; align-items: center; filter: drop-shadow(0 25px 45px rgba(0,0,0,0.9)); position: relative;}
-.logo-box img { max-width: 100%; max-height: 100%; width: auto !important; height: auto !important; display: block; z-index: 2; position: relative;}
-/* Logoların arkasında cam yansıması */
-.glass-logo-box::before { content: ''; position: absolute; width: 60%; height: 60%; background: radial-gradient(circle, rgba(255,255,255,0.15) 0%, transparent 70%); top: 50%; left: 50%; transform: translate(-50%, -50%); z-index: 1; filter: blur(10px);}
+/* YENİ NESİL FLOATING LOGOLAR (Panellerin dışına fırlayan derinlikli logolar) */
+.logo-box { width: 280px; height: 280px; display: flex; justify-content: center; align-items: center; position: relative;}
+.logo-box img { max-width: 100%; max-height: 100%; width: auto !important; height: auto !important; display: block; z-index: 2;}
+.floating-logo { filter: drop-shadow(0 25px 35px rgba(0,0,0,0.9)); transform: scale(1.1); } /* Dışarı taşıyıp büyütür */
 
-.logo-box-small { width: 180px; height: 180px; display: flex; justify-content: center; align-items: center; filter: drop-shadow(0 15px 30px rgba(0,0,0,0.8)); position: relative;}
+.logo-box-small { width: 160px; height: 160px; display: flex; justify-content: center; align-items: center; position: relative;}
 .logo-box-small img { max-width: 100%; max-height: 100%; width: auto !important; height: auto !important; display: block; z-index:2;}
-.glass-logo-sm::before { content: ''; position: absolute; width: 70%; height: 70%; background: radial-gradient(circle, rgba(255,255,255,0.15) 0%, transparent 70%); top: 50%; left: 50%; transform: translate(-50%, -50%); z-index: 1; filter: blur(8px);}
+.glass-logo-sm::before { content: ''; position: absolute; width: 70%; height: 70%; background: radial-gradient(circle, rgba(255,255,255,0.15) 0%, transparent 70%); top: 50%; left: 50%; transform: translate(-50%, -50%); z-index: 1;}
 
 .hero-player-img { position: absolute; max-height: 1100px; max-width: 100%; width: auto !important; height: auto !important; bottom: 0; left: 50%; transform: translateX(-50%); filter: drop-shadow(0 30px 60px rgba(0,0,0,0.9)); z-index: 5;}
-.bg-watermark-logo { position: absolute; top: 40%; left: 50%; transform: translate(-50%, -50%); width: 900px; opacity: 0.03; filter: grayscale(100%); z-index: 2;}
 
 .text-primary { color: var(--primary) !important; transition: color 0.5s; }
 .bg-primary { background-color: var(--primary) !important; color: #000 !important; transition: background 0.5s;}
 .text-glow { text-shadow: 0 0 35px var(--primary-dim); transition: 0.5s; }
-.glow-border { border-color: rgba(255,255,255,0.3) !important; box-shadow: 0 20px 50px rgba(0,0,0,0.8), 0 0 30px var(--primary-dim) !important; transition: 0.5s; }
-.glow-shadow { box-shadow: 0 0 20px var(--primary); }
+.glow-shadow { box-shadow: 0 0 25px var(--primary); }
 .neon-border { border-color: var(--primary) !important; transition: 0.5s; }
 .watermark-text { position: absolute; bottom: 35px; width: 100%; text-align: center; font-size: 24px; color: rgba(255,255,255,0.2); font-weight: 900; z-index: 50; letter-spacing: 8px; text-transform: uppercase;}
 
-/* MODÜL 1, 2, 3 ELEMANLARI (ZARİF ORANLAR) */
-.main-title { font-family: 'Barlow', sans-serif; font-style: italic; font-weight: 900; font-size: 140px; margin: 0; letter-spacing: -2px; line-height: 1; text-align: center;}
-.score-pill { padding: 30px 60px; }
-.score-text { font-family: 'Barlow', sans-serif; font-style: italic; font-weight: 900; font-size: 170px; line-height: 1; white-space: nowrap;}
-.info-pill { font-size: 26px; font-weight: 800; letter-spacing: 6px; color: #fff; padding: 25px 60px; max-width: 90%; white-space: nowrap; overflow: hidden; border-radius: 60px;}
-.badge-pill { font-family: 'Barlow'; font-weight: 900; font-style: italic; font-size: 55px; padding: 25px 80px;}
+/* MODÜL 1, 2, 3 (MERKEZ KONSOL TASARIMI) */
+.floating-match-console { padding: 60px 40px; width: 110%; margin-left: -5%; display: flex; justify-content: space-between; align-items: center;}
+.main-title { font-family: 'Barlow', sans-serif; font-style: italic; font-weight: 900; font-size: 150px; margin: 0; letter-spacing: -2px; line-height: 1; text-align: center;}
+.top-badge { font-family: 'Barlow'; font-weight: 900; font-style: italic; font-size: 60px; padding: 25px 80px;}
 
-.scorer-panel { display: flex; justify-content: space-between; align-items: center; width: 95%; padding: 40px 60px;}
-.scorer-list { flex: 1; font-family: 'Montserrat'; font-size: 26px; color: #ddd; font-weight: 700; line-height: 1.6;}
+.score-pill { padding: 40px 60px; border-radius: 40px; margin-top: -30px;} /* Yukarı fırlayan skor */
+.time-circle { width: 220px; height: 220px; border-radius: 50%; border: 6px solid var(--primary); display: flex; justify-content: center; align-items: center; background: rgba(0,0,0,0.7); backdrop-filter: blur(10px);}
+.score-text { font-family: 'Barlow', sans-serif; font-style: italic; font-weight: 900; font-size: 130px; line-height: 1; white-space: nowrap;}
+.out-mg-time { font-size: 75px; } /* Saat için özel font */
+
+.info-pill { padding: 25px 70px; border-radius: 70px;}
+.out-mg-venue { font-size: 32px; font-weight: 800; letter-spacing: 5px; color: #fff; white-space: nowrap;}
+
+.scorer-panel { display: flex; justify-content: space-between; align-items: center; width: 100%; padding: 40px 60px;}
+.scorer-list { flex: 1; font-family: 'Montserrat'; font-size: 26px; color: #eee; font-weight: 700; line-height: 1.6;}
 .scorer-list.home { text-align: right; padding-right: 50px; border-right: 2px solid rgba(255,255,255,0.1); }
 .scorer-list.away { text-align: left; padding-left: 50px; border-left: 2px solid rgba(255,255,255,0.1); }
-.scorer-icon { font-size: 60px; padding: 0 50px; filter: drop-shadow(0 0 25px var(--primary-dim));}
+.scorer-icon { font-size: 65px; padding: 0 50px; filter: drop-shadow(0 0 25px var(--primary-dim));}
 
 /* MODÜL 4: İSTATİSTİK */
 .stats-box { width: 100%; display: flex; flex-direction: column; gap: 45px; padding: 70px; }
@@ -128,8 +125,8 @@ body { background-color: var(--gray); color: var(--text); font-family: 'Montserr
 .stat-bar-bg { width: 100%; height: 20px; background: rgba(0,0,0,0.7); border-radius: 10px; display: flex; overflow: hidden; box-shadow: inset 0 5px 10px rgba(0,0,0,0.8); border: 1px solid rgba(255,255,255,0.05);}
 .stat-bar-fill { height: 100%; transition: 0.6s;}
 
-/* MODÜL 5: İLK 11 (KUSURSUZ 4-3-3 SAHA DİZİLİMİ) */
-.pitch-lines { width: 90%; height: 85%; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); border: 3px solid rgba(255,255,255,0.15); border-radius: 30px; background-image: repeating-linear-gradient(0deg, transparent, transparent 50px, rgba(255,255,255,0.04) 50px, rgba(255,255,255,0.04) 100px); box-shadow: inset 0 0 150px rgba(0,0,0,0.9); z-index: 1;}
+/* MODÜL 5: İLK 11 */
+.pitch-lines { width: 90%; height: 85%; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); border: 3px solid rgba(255,255,255,0.15); border-radius: 40px; background-image: repeating-linear-gradient(0deg, transparent, transparent 50px, rgba(255,255,255,0.04) 50px, rgba(255,255,255,0.04) 100px); box-shadow: inset 0 0 150px rgba(0,0,0,0.9); z-index: 1;}
 .pitch-lines::after { content:''; position:absolute; top:50%; left:0; width:100%; height:3px; background:rgba(255,255,255,0.15); }
 .pitch-formation { height: 900px; display: flex; flex-direction: column; justify-content: space-evenly; align-items: center; z-index: 10;}
 .kadro-row { display: flex; justify-content: center; gap: 35px; width: 100%;}
@@ -139,24 +136,24 @@ body { background-color: var(--gray); color: var(--text); font-family: 'Montserr
 .pc-meta { display: flex; align-items: center; gap: 10px; font-family: 'Montserrat'; font-weight: 900; font-size: 16px; color: #aaa;}
 .pc-meta b { color: var(--primary); font-family: 'Barlow'; font-size: 22px; font-style: italic;}
 
-/* 🚨 MODÜL 17: HAFTANIN MAÇLARI (5 SÜTUNLU KUSURSUZ YAYINCI EKRANI) 🚨 */
-.hw-master-panel { padding: 15px 50px; display: flex; flex-direction: column; border-top: 6px solid var(--primary); }
-.hw-row { 
+/* 🚨 MODÜL 17: HAFTANIN MAÇLARI (AYRI AYRI UÇAN KAPSÜLLER) 🚨 */
+/* Eski yekpare tablo yerine her maç bir cam kapsül oldu */
+.hw-capsule {
     display: grid; 
     grid-template-columns: 1fr 100px 170px 100px 1fr; /* Mükemmel boşluklu 5 sütun */
     align-items: center; 
     justify-items: center;
-    padding: 30px 0; 
-    border-bottom: 2px solid rgba(255,255,255,0.05);
+    padding: 25px 30px; 
     width: 100%;
+    border-radius: 30px;
+    margin-bottom: 20px;
+    box-shadow: 0 15px 30px rgba(0,0,0,0.7);
 }
-.hw-row:last-child { border-bottom: none; }
 .hw-name { width: 100%; display: flex; align-items: center; overflow: hidden; height: 60px; }
 .hw-home { justify-content: flex-end; }
 .hw-away { justify-content: flex-start; }
-.hw-name span { font-family: 'Barlow', sans-serif; font-weight: 800; font-size: 42px; color: #fff; white-space: nowrap; text-shadow: 2px 2px 8px rgba(0,0,0,0.8); }
+.hw-name span { font-family: 'Barlow', sans-serif; font-weight: 800; font-size: 45px; color: #fff; white-space: nowrap; text-shadow: 2px 2px 8px rgba(0,0,0,0.8); }
 .hw-logo { width: 85px; height: 85px; display: flex; justify-content: center; align-items: center; }
-.hw-logo img { max-width: 100%; max-height: 100%; object-fit: contain !important; filter: drop-shadow(0 15px 25px rgba(0,0,0,0.8)); }
 .hw-score-wrapper { display: flex; justify-content: center; align-items: center; width: 100%; }
 .hw-score { 
     font-family: 'Barlow', sans-serif; font-weight: 900; font-style: italic; font-size: 38px; 
@@ -164,38 +161,33 @@ body { background-color: var(--gray); color: var(--text); font-family: 'Montserr
     background: rgba(0, 0, 0, 0.7); /* Karanlık ve asil skor kutusu */
     color: #fff; 
     border: 2px solid rgba(255,255,255,0.1);
-    box-shadow: 0 15px 30px rgba(0,0,0,0.6), inset 0 5px 15px rgba(0,0,0,0.8);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.8), inset 0 5px 15px rgba(0,0,0,0.9);
 }
-.time-bg { background: rgba(255,255,255,0.03); color: #aaa; border: 1px solid rgba(255,255,255,0.05); }
+.time-bg { background: rgba(255,255,255,0.05); color: #ccc; border: 1px solid rgba(255,255,255,0.1); }
 
 /* DİĞER MODÜLLER (6-16 ARASI) */
 .transfer-panel { padding: 60px; text-align: center; border-radius: 40px;}
 .transfer-name { font-family: 'Barlow'; font-weight: 900; font-style: italic; font-size: 85px; color: #fff; margin-bottom: 40px; white-space: nowrap;}
 .stat-bar-bg { width: 100%; border-radius: 20px; overflow: hidden; background: rgba(0,0,0,0.8); border: 1px solid rgba(255,255,255,0.1);}
 .transfer-prob { font-family: 'Montserrat'; font-weight: 900; font-size: 28px; color: #aaa;}
-.done-stamp { font-family: 'Barlow'; font-weight: 900; font-style: italic; font-size: 70px; padding: 20px 60px; border-radius: 20px; transform: rotate(-5deg); background: var(--primary); color: #000; display: inline-block;}
+.done-stamp { font-family: 'Barlow'; font-weight: 900; font-style: italic; font-size: 70px; padding: 20px 60px; border-radius: 20px; transform: rotate(-5deg); background: rgba(0,0,0,0.8); display: inline-block;}
 
 .quote-fade { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: linear-gradient(to top, var(--dark) 35%, transparent 100%); z-index: 3;}
 .quote-panel { padding: 70px; border-left-width: 15px !important; border-radius: 40px;}
 .quote-mark { font-family: 'Barlow'; font-style: italic; font-weight: 900; font-size: 250px; line-height: 0.3; margin-bottom: 40px;}
 .quote-text { font-family: 'Barlow'; font-weight: 800; font-style: italic; color: #fff; white-space: normal; line-height: 1.1;}
-.quote-line { width: 100px; height: 6px; margin: 40px auto 20px auto; border-radius: 5px;}
+.quote-line { width: 100px; height: 6px; border-radius: 5px;}
 .quote-author { font-family: 'Montserrat'; font-weight: 900; font-size: 32px; color: #aaa; letter-spacing: 4px;}
 
 .h2h-split-bg { position: absolute; top:0; left:0; width:100%; height:100%; background: linear-gradient(90deg, var(--bg-grad-1) 0%, rgba(169,4,50,0.5) 100%); z-index:1; opacity: 0.5;} 
 .h2h-player { flex: 1; display: flex; flex-direction: column; align-items: center; z-index: 5;}
 .h2h-img-box { height: 550px; display: flex; align-items: flex-end;}
-.h2h-img-box img { max-height: 100%; filter: drop-shadow(0 25px 50px rgba(0,0,0,0.9));}
-.h2h-name { padding: 25px; border-radius: 25px; margin-top: -40px; width: 90%; text-align: center;}
-.stat-header-title { font-family: 'Montserrat'; font-weight: 900; font-size: 26px; color: #aaa; letter-spacing: 10px; margin-bottom: 25px;}
-.vs-badge-small { font-family: 'Barlow'; font-weight: 900; font-style: italic; font-size: 35px; padding: 15px 35px; border-radius: 20px;}
+.h2h-name { padding: 25px 40px; margin-top: -30px; text-align: center; border-radius: 50px;}
 
-.st-row { display: flex; align-items: center; justify-content: space-between; padding: 35px 50px; border-radius: 25px; margin-bottom: 30px;}
+.st-row { display: flex; align-items: center; justify-content: space-between; padding: 35px 50px; border-radius: 30px; margin-bottom: 30px;}
 .leader-row { border-left-width: 10px !important; }
 .st-rank { font-family: 'Barlow'; font-weight: 900; font-size: 65px; color: #666; width: 90px;}
 .st-name-box { flex: 1; margin-left: 40px; align-items: flex-start; justify-content: flex-start; height: auto;}
-.st-name { font-family: 'Barlow'; font-weight: 800; font-size: 45px; color: #fff; white-space: nowrap;}
-.st-pts { font-family: 'Barlow'; font-weight: 900; font-style: italic; font-size: 60px; color: #aaa;}
 
 /* GİRDİ PANELİ */
 .input-group { margin-bottom: 20px; }
