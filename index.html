@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Skor Ağı İçerik Motoru - V30 AI & Video</title>
+    <title>Skor Ağı İçerik Motoru - V31 Mega Avrupa Veritabanı</title>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800;900&display=swap" rel="stylesheet">
     <style>
@@ -97,12 +97,13 @@
         .form-guide-container{display:flex;justify-content:space-between;width:100%;margin-top:20px} .form-team-col{display:flex;flex-direction:column;align-items:center;gap:15px;width:45%} .form-boxes{display:flex;gap:10px} .form-box{width:45px;height:45px;display:flex;justify-content:center;align-items:center;font-size:20px;font-weight:900;color:#fff;border-radius:8px;box-shadow:0 5px 10px rgba(0,0,0,.5)} .form-w{background:#00E676} .form-d{background:#9E9E9E} .form-l{background:#FF3D00}
         .comment-card{background:linear-gradient(135deg,rgba(255,255,255,.1),rgba(255,255,255,.05));border:1px solid rgba(255,255,255,.2);border-radius:30px;padding:50px;position:relative} .comment-quote{font-size:100px;color:var(--primary-color);position:absolute;top:-30px;left:20px;opacity:.5;font-family:serif} .comment-text{font-size:40px;font-weight:700;line-height:1.5;color:#fff;margin-bottom:30px;position:relative;z-index:2} .comment-user{font-size:28px;font-weight:900;color:var(--primary-color)}
         .transfer-player-img{position:absolute;bottom:0;right:-50px;height:1100px;z-index:5;object-fit:contain;transition:filter 0.3s;filter:drop-shadow(-15px 0 30px rgba(0,0,0,.7))} .transfer-glass-box{position:absolute;bottom:150px;left:60px;width:550px;z-index:6;background:var(--plate-bg);backdrop-filter:blur(30px);border:1px solid var(--plate-border);border-left:8px solid var(--primary-color);border-radius:40px;padding:50px;box-shadow:0 20px 50px rgba(0,0,0,.8)} .tr-tag{display:inline-block;background:var(--primary-color);color:#fff;padding:10px 20px;border-radius:30px;font-weight:900;font-size:20px;margin-bottom:20px;text-transform:uppercase} .tr-name{font-size:70px;font-weight:900;line-height:1;margin-bottom:20px;text-transform:uppercase;text-shadow:0 5px 15px rgba(0,0,0,.5)} .tr-detail{font-size:26px;font-weight:600;color:#ddd;margin-bottom:12px} .tr-detail span{color:var(--primary-color);font-weight:900}
+        .watermark{position:absolute;font-size:36px;font-weight:900;left:0;right:0;margin:0 auto;z-index:10;width:100%;text-align:center;letter-spacing:2px;text-shadow:0 5px 10px rgba(0,0,0,.8)} .format-post .watermark{bottom:40px} .format-story .watermark{bottom:80px}
     </style>
 </head>
 <body>
 
     <div class="sidebar">
-        <h2>🔥 SKOR AĞI V30</h2>
+        <h2>🔥 SKOR AĞI V31</h2>
         
         <div class="control-group" style="border-color: var(--primary-color);">
             <label style="color: var(--primary-color);">Görsel Formatı</label>
@@ -202,7 +203,7 @@
         </div>
 
         <div id="lineup_visualControls" class="control-group hidden-control">
-            <label>Üst Başlık (Boş bırakırsanız gizlenir)</label><input type="text" id="lineupVisTitleInput" value="SAHA DİZİLİŞİ" oninput="updateContent()">
+            <label>Üst Başlık</label><input type="text" id="lineupVisTitleInput" value="SAHA DİZİLİŞİ" oninput="updateContent()">
             <label style="margin-top:10px;">Saha Dizilişi (Aşağıdan Yukarıya Doğru - Virgülle Ayır)</label>
             <textarea id="pitchInput" rows="6" oninput="updateContent()">Muslera
 Boey, Nelsson, Abdülkerim, Angelino
@@ -234,13 +235,18 @@ Tete, Icardi, Zaha</textarea>
             <label>Üst Başlık</label><input type="text" id="standingsTitleInput" value="PUAN DURUMU" oninput="updateContent()">
             <label style="margin-top:10px;">Puan Durumu</label>
             <textarea id="standingsInput" rows="8" oninput="updateContent()">1 | Galatasaray | 8 | +15 | 22
-2 | Fenerbahçe | 8 | +12 | 20</textarea>
+2 | Fenerbahçe | 8 | +12 | 20
+3 | Beşiktaş | 8 | +8 | 17
+4 | Trabzonspor | 8 | +4 | 14
+5 | Arsenal | 28 | +40 | 64
+6 | Real Madrid | 28 | +42 | 68</textarea>
         </div>
 
         <div id="fixturesControls" class="control-group hidden-control">
             <label>Üst Başlık</label><input type="text" id="fixturesTitleInput" value="GÜNÜN MAÇLARI" oninput="updateContent()">
             <label style="margin-top:10px;">Maçlar</label>
-            <textarea id="fixturesInput" rows="4" oninput="updateContent()">Galatasaray | 20:00 | Beşiktaş</textarea>
+            <textarea id="fixturesInput" rows="4" oninput="updateContent()">Galatasaray | 20:00 | Beşiktaş
+Arsenal | 22:00 | Manchester City</textarea>
         </div>
 
         <div id="matchupsControls" class="control-group hidden-control">
@@ -334,7 +340,7 @@ Tete, Icardi, Zaha</textarea>
 
         <div class="control-group manual-logo-panel">
             <label style="color: var(--primary-color); text-align:center; font-size:13px;">ANLIK MANUEL LOGO ➕</label>
-            <label style="margin-top:10px;">Takım İsmi</label><input type="text" id="manualTeamName" placeholder="Örn: Beşiktaş">
+            <label style="margin-top:10px;">Takım İsmi</label><input type="text" id="manualTeamName" placeholder="Örn: Brest">
             <label style="margin-top:10px;">Logo Yükle</label><input type="file" accept="image/*" onchange="uploadManualLogo(event)">
         </div>
 
@@ -415,27 +421,109 @@ Tete, Icardi, Zaha</textarea>
             if(data) { for(let key in data) { if(document.getElementById(key)) document.getElementById(key).value = data[key]; } }
         }
 
-        // AKILLI LOGO MOTORU (V26'ya geri dönüldü)
+        // 🚀 MEGA AVRUPA VERİTABANI (V31)
         function getTeamLogo(name) {
             let lowerName = name.toLocaleLowerCase('tr-TR').trim();
             if (manualLogos[lowerName]) return manualLogos[lowerName];
+            
             const wikis = {
+                // Türkiye
                 "galatasaray, gs": "upload.wikimedia.org/wikipedia/commons/f/f6/Galatasaray_Sports_Club_Logo.png",
                 "fenerbahçe, fenerbahce, fb": "upload.wikimedia.org/wikipedia/tr/8/86/Fenerbah%C3%A7e_SK.png",
                 "beşiktaş, besiktas, bjk": "upload.wikimedia.org/wikipedia/commons/0/08/Be%C5%9Fikta%C5%9F_Logo_Be%C5%9Fikta%C5%9F_Amblem_Be%C5%9Fikta%C5%9F_BJK.png",
                 "trabzonspor, ts": "upload.wikimedia.org/wikipedia/tr/a/ab/TrabzonsporAmblemi.png",
                 "başakşehir, basaksehir": "upload.wikimedia.org/wikipedia/tr/b/b3/Medipol_Ba%C5%9Fak%C5%9Fehir_FK_logosu.png",
+                "kasımpaşa, kasimpasa": "upload.wikimedia.org/wikipedia/tr/1/1a/Kasimpa%C5%9Fa_SK_logo.png",
+                "sivasspor": "upload.wikimedia.org/wikipedia/tr/9/90/Sivasspor.png",
+                "antalyaspor": "upload.wikimedia.org/wikipedia/tr/c/cd/Antalyaspor_logo.png",
+                "alanyaspor": "upload.wikimedia.org/wikipedia/tr/6/67/Alanyaspor_logo.png",
+                "adana demirspor, ads": "upload.wikimedia.org/wikipedia/tr/2/2f/Adanademirspor.png",
+                "göztepe, goztepe": "upload.wikimedia.org/wikipedia/tr/4/4b/Goztepe_logo.png",
+                "samsunspor": "upload.wikimedia.org/wikipedia/tr/c/cd/Samsunspor_logo.png",
+                "kocaelispor": "upload.wikimedia.org/wikipedia/tr/4/4c/Kocaelispor_logosu.png",
+                "sakaryaspor": "upload.wikimedia.org/wikipedia/tr/b/b0/Sakaryaspor.png",
+                "ankaragücü, ankaragucu": "upload.wikimedia.org/wikipedia/tr/0/05/MKE_Ankarag%C3%BCc%C3%BC_logo.png",
+                "gençlerbirliği, genclerbirligi": "upload.wikimedia.org/wikipedia/tr/7/76/Gen%C3%A7lerbirli%C4%9Fi_SK_logo.png",
+                "eyüpspor, eyupspor": "upload.wikimedia.org/wikipedia/tr/8/87/Ey%C3%BCpspor_logo.png",
+                
+                // İngiltere (Premier League)
                 "arsenal": "upload.wikimedia.org/wikipedia/en/5/53/Arsenal_FC.svg",
                 "manchester city, man city": "upload.wikimedia.org/wikipedia/en/e/eb/Manchester_City_FC_badge.svg",
+                "manchester united, man united, m. united": "upload.wikimedia.org/wikipedia/en/7/7a/Manchester_United_FC_crest.svg",
+                "liverpool, liverpool fc": "upload.wikimedia.org/wikipedia/en/0/0c/Liverpool_FC.svg",
+                "chelsea": "upload.wikimedia.org/wikipedia/en/c/cc/Chelsea_FC.svg",
+                "tottenham, spurs": "upload.wikimedia.org/wikipedia/en/b/b4/Tottenham_Hotspur.svg",
+                "aston villa, villa": "upload.wikimedia.org/wikipedia/en/9/9f/Aston_Villa_logo.svg",
+                "newcastle, newcastle united": "upload.wikimedia.org/wikipedia/en/5/56/Newcastle_United_Logo.svg",
+                
+                // İspanya (La Liga)
                 "real madrid": "upload.wikimedia.org/wikipedia/en/5/56/Real_Madrid_CF.svg",
-                "barcelona, barça": "upload.wikimedia.org/wikipedia/en/4/47/FC_Barcelona_%28crest%29.svg",
+                "barcelona, barça, barca": "upload.wikimedia.org/wikipedia/en/4/47/FC_Barcelona_%28crest%29.svg",
+                "atletico madrid, a. madrid": "upload.wikimedia.org/wikipedia/en/f/f4/Atletico_Madrid_2017_logo.svg",
+                "sevilla": "upload.wikimedia.org/wikipedia/en/3/3b/Sevilla_FC_logo.svg",
+                "real sociedad": "upload.wikimedia.org/wikipedia/en/f/f1/Real_Sociedad_logo.svg",
+                "athletic club, athletic bilbao": "upload.wikimedia.org/wikipedia/en/9/9a/Athletic_Club_logo.svg",
+                "girona": "upload.wikimedia.org/wikipedia/en/9/90/Girona_FC_logo.svg",
+                "real betis, betis": "upload.wikimedia.org/wikipedia/en/1/13/Real_Betis_logo.svg",
+                
+                // İtalya (Serie A)
                 "juventus, juve": "upload.wikimedia.org/wikipedia/commons/1/15/Juventus_FC_2017_logo.svg",
+                "inter, inter milan": "upload.wikimedia.org/wikipedia/commons/0/05/FC_Internazionale_Milano_2021.svg",
                 "milan, ac milan": "upload.wikimedia.org/wikipedia/commons/d/d0/Logo_of_AC_Milan.svg",
-                "bayern münih, bayern munich": "upload.wikimedia.org/wikipedia/commons/1/1b/FC_Bayern_M%C3%BCnchen_logo_%282017%29.svg"
+                "napoli": "upload.wikimedia.org/wikipedia/commons/2/28/SSC_Napoli_Logo.svg",
+                "roma, as roma": "upload.wikimedia.org/wikipedia/en/f/f7/AS_Roma_logo_%282017%29.svg",
+                "atalanta": "upload.wikimedia.org/wikipedia/en/6/66/AtalantaBC.svg",
+                "lazio": "upload.wikimedia.org/wikipedia/en/e/e4/SS_Lazio.svg",
+                "bologna": "upload.wikimedia.org/wikipedia/en/5/5b/Bologna_F.C._1909_logo.svg",
+                "fiorentina": "upload.wikimedia.org/wikipedia/commons/7/79/ACF_Fiorentina_2.svg",
+                
+                // Almanya (Bundesliga)
+                "bayern münih, bayern munich, bayern": "upload.wikimedia.org/wikipedia/commons/1/1b/FC_Bayern_M%C3%BCnchen_logo_%282017%29.svg",
+                "dortmund, borussia dortmund, bvb": "upload.wikimedia.org/wikipedia/commons/6/67/Borussia_Dortmund_logo.svg",
+                "leverkusen, bayer leverkusen": "upload.wikimedia.org/wikipedia/en/5/59/Bayer_04_Leverkusen_logo.svg",
+                "leipzig, rb leipzig": "upload.wikimedia.org/wikipedia/en/0/04/RB_Leipzig_2014_logo.svg",
+                "stuttgart": "upload.wikimedia.org/wikipedia/commons/e/eb/VfB_Stuttgart_1893_Logo.svg",
+                "eintracht frankfurt, frankfurt": "upload.wikimedia.org/wikipedia/commons/0/04/Eintracht_Frankfurt_Logo.svg",
+                "hoffenheim": "upload.wikimedia.org/wikipedia/commons/e/e7/Logo_TSG_Hoffenheim.svg",
+                
+                // Fransa (Ligue 1)
+                "psg, paris saint-germain": "upload.wikimedia.org/wikipedia/en/a/a7/Paris_Saint-Germain_F.C..svg",
+                "marsilya, marseille": "upload.wikimedia.org/wikipedia/en/4/43/Olympique_de_Marseille_logo.svg",
+                "monaco, as monaco": "upload.wikimedia.org/wikipedia/en/b/ba/AS_Monaco_FC.svg",
+                "lille, losc, lille osc": "upload.wikimedia.org/wikipedia/en/6/6f/Lille_OSC_2018_logo.svg",
+                "lyon": "upload.wikimedia.org/wikipedia/en/c/c6/Olympique_Lyonnais.svg",
+                "brest": "upload.wikimedia.org/wikipedia/en/0/06/Stade_Brestois_29_logo.svg",
+                "nice": "upload.wikimedia.org/wikipedia/en/2/2e/OGC_Nice_logo.svg",
+                
+                // Portekiz & Hollanda
+                "sporting, sporting cp": "upload.wikimedia.org/wikipedia/en/e/e2/Sporting_Clube_de_Portugal_logo.svg",
+                "benfica": "upload.wikimedia.org/wikipedia/en/a/a2/SL_Benfica_logo.svg",
+                "porto": "upload.wikimedia.org/wikipedia/en/f/f1/FC_Porto_logo.svg",
+                "ajax": "upload.wikimedia.org/wikipedia/en/7/79/Ajax_Amsterdam_logo.svg",
+                "psv, psv eindhoven": "upload.wikimedia.org/wikipedia/en/0/05/PSV_Eindhoven.svg",
+                "feyenoord": "upload.wikimedia.org/wikipedia/commons/2/24/Feyenoord_logo.svg",
+                "az alkmaar": "upload.wikimedia.org/wikipedia/commons/e/e0/AZ_Alkmaar.svg",
+                "twente": "upload.wikimedia.org/wikipedia/en/e/e3/FC_Twente_logo.svg",
+                
+                // Diğer Avrupa
+                "celtic": "upload.wikimedia.org/wikipedia/en/3/35/Celtic_FC.svg",
+                "rangers": "upload.wikimedia.org/wikipedia/en/4/43/Rangers_FC.svg",
+                "club brugge": "upload.wikimedia.org/wikipedia/en/d/d0/Club_Brugge_KV_logo.svg",
+                "shakhtar, shakhtar donetsk": "upload.wikimedia.org/wikipedia/en/a/a1/FC_Shakhtar_Donetsk.svg",
+                "dinamo zagreb": "upload.wikimedia.org/wikipedia/en/0/07/GNK_Dinamo_Zagreb_logo.svg",
+                "salzburg, red bull salzburg": "upload.wikimedia.org/wikipedia/en/7/77/FC_Red_Bull_Salzburg_logo.svg",
+                "young boys": "upload.wikimedia.org/wikipedia/en/6/6b/BSC_Young_Boys_logo.svg",
+                "sparta prag, sparta praha": "upload.wikimedia.org/wikipedia/en/2/28/AC_Sparta_Prague_logo.svg",
+                "slavia prag, slavia praha": "upload.wikimedia.org/wikipedia/en/3/34/SK_Slavia_Praha_logo.svg"
             };
+
             for (let keys in wikis) {
                 let aliases = keys.split(',');
-                for (let alias of aliases) { if (lowerName === alias.trim() || lowerName.includes(alias.trim())) { return "https://wsrv.nl/?url=" + wikis[keys] + "&w=150&output=png"; } }
+                for (let alias of aliases) { 
+                    if (lowerName === alias.trim() || lowerName.includes(alias.trim())) { 
+                        return "https://wsrv.nl/?url=" + wikis[keys] + "&w=150&output=png"; 
+                    } 
+                }
             }
             return "cdn-icons-png.flaticon.com/512/1975/1975003.png"; 
         }
@@ -588,7 +676,6 @@ Tete, Icardi, Zaha</textarea>
             updateContent();
         }
 
-        // 🪄 YZ GÖRSEL FİLTRESİ
         let aiFilterActive = false;
         function toggleAIFilter() {
             aiFilterActive = !aiFilterActive;
@@ -605,7 +692,6 @@ Tete, Icardi, Zaha</textarea>
             }
         }
 
-        // 🧠 YZ METİN ASİSTANI (SİMÜLASYON)
         function enhanceWithAI(targetId) {
             const input = document.getElementById(targetId);
             const originalText = input.value;
@@ -626,7 +712,6 @@ Tete, Icardi, Zaha</textarea>
                     enhanced = `🎙️ GÜNDEME DAMGA VURAN SÖZLER! Karşılaşmanın ardından basın mensuplarının sorularını yanıtlayan tecrübeli isim, yaptığı çarpıcı açıklamalarla tartışmaların fitilini ateşledi. Bu sözler sosyal medyada en çok konuşulan konular arasına girdi.`;
                 }
                 
-                // Daktilo efekti
                 input.value = "";
                 let i = 0;
                 const interval = setInterval(() => {
@@ -638,7 +723,6 @@ Tete, Icardi, Zaha</textarea>
             }, 800);
         }
 
-        // 📸 RESİM İNDİR
         function downloadImage() {
             const btn = document.getElementById('dlBtn');
             const originalText = btn.innerText;
@@ -672,7 +756,6 @@ Tete, Icardi, Zaha</textarea>
             }, 300);
         }
 
-        // 🎬 10 SANİYELİK SİNEMATİK VİDEO İNDİR (YENİ!)
         async function downloadVideo() {
             const btn = document.getElementById('vidBtn');
             const originalText = btn.innerText;
@@ -690,7 +773,6 @@ Tete, Icardi, Zaha</textarea>
             element.style.transform = 'scale(1)';
 
             try {
-                // 1. Önce sabit bir yüksek kalite fotoğraf al
                 const canvas = await html2canvas(element, { 
                     scale: 1.5, width: targetWidth, height: targetHeight,
                     windowWidth: targetWidth, windowHeight: targetHeight,
@@ -698,14 +780,12 @@ Tete, Icardi, Zaha</textarea>
                 });
                 element.style.transform = originalTransform;
 
-                // 2. Videoyu çizeceğimiz gizli Canvas'ı kur
                 const animCanvas = document.createElement('canvas');
                 animCanvas.width = targetWidth;
                 animCanvas.height = targetHeight;
                 const ctx = animCanvas.getContext('2d');
 
-                // 3. MediaRecorder Kurulumu (WebM formatı en uyumlu olanıdır)
-                const stream = animCanvas.captureStream(30); // 30 FPS
+                const stream = animCanvas.captureStream(30);
                 let options = { mimeType: 'video/webm;codecs=vp9' };
                 if (!MediaRecorder.isTypeSupported(options.mimeType)) { options = { mimeType: 'video/webm' }; }
                 if (!MediaRecorder.isTypeSupported(options.mimeType)) { options = { mimeType: 'video/mp4' }; }
@@ -727,7 +807,6 @@ Tete, Icardi, Zaha</textarea>
                     document.getElementById('dlBtn').disabled = false;
                 };
 
-                // 4. Ken Burns Efekti (10 Saniye boyunca yavaşça ekrana yaklaşma)
                 const durationMs = 10000; 
                 const startTime = performance.now();
                 mediaRecorder.start();
@@ -736,7 +815,6 @@ Tete, Icardi, Zaha</textarea>
                     let elapsed = now - startTime;
                     let progress = Math.min(elapsed / durationMs, 1);
                     
-                    // Ölçek 1.00'dan 1.15'e doğru inanılmaz pürüzsüz bir şekilde büyür
                     let scale = 1.0 + (0.15 * progress);
                     
                     ctx.fillStyle = '#050505';
@@ -747,7 +825,6 @@ Tete, Icardi, Zaha</textarea>
                     const x = (animCanvas.width - w) / 2;
                     const y = (animCanvas.height - h) / 2;
                     
-                    // Görüntüyü büyülterek canvasa bas
                     ctx.drawImage(canvas, x, y, w, h);
 
                     if (elapsed < durationMs) {
