@@ -10,7 +10,6 @@
         :root { --primary-color: #FF6B00; --plate-bg: rgba(15, 15, 15, 0.75); --plate-border: rgba(255, 255, 255, 0.15); --overlay-dark: rgba(0, 0, 0, 0.95); --overlay-light: rgba(0, 0, 0, 0.4); }
         body { font-family: 'Montserrat', sans-serif; background-color: #050505; color: #ffffff; margin: 0; display: flex; height: 100vh; overflow: hidden; }
 
-        /* --- SOL PANEL --- */
         .sidebar { width: 450px; background-color: #111; padding: 25px; overflow-y: auto; border-right: 1px solid #222; z-index: 10; }
         .sidebar h2 { color: var(--primary-color); text-align: center; font-weight: 900; letter-spacing: 2px; text-shadow: 0 0 10px rgba(255,107,0,0.3); }
         .control-group { margin-bottom: 20px; background: #1a1a1a; padding: 15px; border-radius: 12px; border: 1px solid #2a2a2a; }
@@ -33,7 +32,6 @@
         .ai-btn:hover { filter: brightness(1.2); }
         .hidden-control { display: none !important; }
 
-        /* --- SAĞ PANEL & FORMATLAR --- */
         .preview-container { flex: 1; display: flex; justify-content: center; align-items: center; background: #000; overflow: auto; padding: 20px; }
         .canvas-wrapper { position: relative; transition: all 0.3s ease; }
         .wrapper-post { width: 540px; height: 675px; } 
@@ -42,7 +40,6 @@
         .format-post { width: 1080px; height: 1350px; transform: scale(0.5); }
         .format-story { width: 1080px; height: 1920px; transform: scale(0.4); }
 
-        /* --- TEMALAR --- */
         .theme-default { --primary-color: #FF6B00; --overlay-dark: rgba(0,0,0,0.95); --overlay-light: rgba(0,0,0,0.4); }
         .theme-ucl { --primary-color: #00c3ff; --overlay-dark: rgba(0,15,40,0.95); --overlay-light: rgba(0,10,30,0.4); }
         .theme-uel { --primary-color: #F6821F; --overlay-dark: rgba(40,15,0,0.95); --overlay-light: rgba(30,10,0,0.4); }
@@ -55,7 +52,6 @@
         .mode-side .canvas-overlay { background: linear-gradient(to right, var(--overlay-dark) 0%, var(--overlay-light) 45%, transparent 75%); }
         .mode-newspaper .canvas-overlay { background: #f4f1ea !important; }
 
-        /* 🏷️ SKOR AĞI FİLİGRANI (TAM KONTROL SENDE) */
         .watermark { position: absolute; font-size: 36px; font-weight: 900; z-index: 10; letter-spacing: 2px; text-shadow: 0 5px 10px rgba(0,0,0,0.8); transition: all 0.3s ease; }
         .wm-bottom-center { left: 0; right: 0; margin: 0 auto; text-align: center; width: 100%; }
         .format-post .wm-bottom-center { bottom: 40px; } .format-story .wm-bottom-center { bottom: 80px; }
@@ -66,7 +62,6 @@
         .wm-bottom-right { right: 40px; text-align: right; }
         .format-post .wm-bottom-right { bottom: 40px; } .format-story .wm-bottom-right { bottom: 80px; }
 
-        /* --- DÜZEN YÖNETİCİLERİ --- */
         .layout-wrapper { position: absolute; z-index: 2; display: none; }
         .layout-wrapper.active { display: flex; }
         .plate-bottom { position: absolute; left: 0; right: 0; margin: 0 auto; width: 900px; background: var(--plate-bg); backdrop-filter: blur(25px); border: 1px solid var(--plate-border); border-top: 3px solid var(--primary-color); border-radius: 40px; padding: 50px 40px; flex-direction: column; align-items: center; box-shadow: 0 30px 60px rgba(0,0,0,0.7); }
@@ -84,7 +79,6 @@
         .view-block.active { display: block; }
         .center-title { font-size: 48px; font-weight: 900; text-align: center; margin-bottom: 30px; text-transform: uppercase; letter-spacing: 2px; color: var(--primary-color); }
 
-        /* 🏟️ YENİ: MAÇ GÜNÜ BİRLEŞİK HAP TASARIMI */
         .md-container { display: flex; justify-content: space-between; align-items: center; width: 100%; margin-top: 10px; }
         .md-team-col { display: flex; flex-direction: column; align-items: center; width: 32%; gap: 15px; }
         .md-logo { width: 180px; height: 180px; flex-shrink: 0; aspect-ratio: 1/1; object-fit: contain; filter: drop-shadow(0 10px 20px rgba(0,0,0,0.6)); transition: filter 0.3s; }
@@ -92,12 +86,10 @@
         .md-center-col { display: flex; flex-direction: column; align-items: center; width: 36%; gap: 5px; }
         .md-time { font-size: 90px; font-weight: 900; line-height: 1; text-shadow: 0 5px 15px rgba(0,0,0,0.8); color: #fff; margin-bottom: 5px; }
         .md-date { font-size: 22px; font-weight: 800; color: var(--primary-color); text-transform: uppercase; letter-spacing: 3px; margin-bottom: 10px; text-shadow: 0 2px 5px rgba(0,0,0,0.8);}
-        
         .md-combined-pill { display: inline-flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 15px; background: rgba(0,0,0,0.6); padding: 12px 25px; border-radius: 40px; border: 1px solid var(--primary-color); backdrop-filter: blur(10px); box-shadow: 0 8px 20px rgba(0,0,0,0.4); text-align: center; }
         .md-combined-item { display: flex; align-items: center; gap: 8px; color: var(--primary-color); font-weight: 800; font-size: 18px; letter-spacing: 0.5px; }
         .md-combined-divider { width: 2px; height: 18px; background: var(--primary-color); opacity: 0.4; }
 
-        /* --- ŞABLON TASARIMLARI (BASIKLIK ÇÖZÜLDÜ) --- */
         .lineup-container{display:flex;justify-content:space-between;width:100%} .lineup-col{width:48%;display:flex;flex-direction:column;align-items:center} .lineup-logo{width:140px;height:140px;flex-shrink:0;aspect-ratio:1/1;object-fit:contain;margin-bottom:25px;transition:filter 0.3s;} .lineup-list{display:flex;flex-direction:column;gap:10px;width:100%} .lineup-player-row{display:flex;align-items:center;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.05);padding:8px 15px;border-radius:12px;width:100%;box-sizing:border-box;box-shadow:inset 0 0 10px rgba(0,0,0,.2)} .lineup-player-row .num{background:var(--primary-color);color:#fff;width:40px;height:40px;display:flex;justify-content:center;align-items:center;border-radius:50%;font-weight:900;font-size:20px;margin-right:15px;flex-shrink:0;box-shadow:0 3px 8px rgba(0,0,0,.5)} .lineup-player-row .name{font-size:24px;font-weight:700;color:#fff;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis} .lineup-col:last-child .lineup-player-row{flex-direction:row-reverse} .lineup-col:last-child .lineup-player-row .num{margin-right:0;margin-left:15px}
         .tweet-card{background:rgba(15,15,15,.8);backdrop-filter:blur(25px);border:1px solid var(--plate-border);border-left:8px solid var(--primary-color);border-radius:25px;padding:40px 50px;width:100%;box-shadow:0 20px 50px rgba(0,0,0,.8);box-sizing:border-box} .tw-header{display:flex;align-items:center;gap:20px;margin-bottom:25px} .tw-avatar{width:90px;height:90px;flex-shrink:0;border-radius:50%;object-fit:cover;border:3px solid var(--plate-border)} .tw-names{display:flex;flex-direction:column} .tw-name{font-size:34px;font-weight:900;color:#fff;display:flex;align-items:center;gap:8px} .tw-verified{color:var(--primary-color);font-size:28px} .tw-handle{font-size:24px;font-weight:600;color:#aaa} .tw-body{font-size:38px;font-weight:600;line-height:1.4;color:#fff;margin-bottom:25px;word-wrap:break-word;overflow-wrap:break-word;white-space:pre-wrap} .tw-footer{font-size:22px;font-weight:600;color:#888;border-top:1px solid rgba(255,255,255,.1);padding-top:20px}
         .matchup-list{display:flex;flex-direction:column;gap:20px;width:100%} .matchup-card{display:flex;justify-content:space-between;align-items:center;padding:20px 30px;background:rgba(0,0,0,.6);border:1px solid rgba(255,255,255,.1);border-radius:20px;box-shadow:inset 0 0 20px rgba(0,0,0,.5)} .m-team{display:flex;align-items:center;gap:15px;width:42%} .m-team.away{justify-content:flex-end} .m-logo{width:75px;height:75px;flex-shrink:0;aspect-ratio:1/1;object-fit:contain;transition:filter 0.3s;} .m-name{font-size:28px;font-weight:900;line-height:1.1;text-transform:uppercase;text-shadow:0 5px 10px rgba(0,0,0,.5);flex:1;word-wrap:break-word} .m-team:not(.away) .m-name{text-align:left} .m-team.away .m-name{text-align:right} .m-vs{font-size:22px;font-weight:900;color:#fff;background:var(--primary-color);padding:10px 20px;border-radius:12px;text-transform:uppercase;letter-spacing:2px;box-shadow:0 5px 15px rgba(0,0,0,.5);text-align:center;flex-shrink:0;z-index:2}
@@ -191,7 +183,6 @@
                 <option value="local">📁 Yerel Klasör (GitHub 'logolar' Klasörü)</option>
                 <option value="wiki">🌍 Otomatik (Mega Avrupa Veritabanı)</option>
             </select>
-            <small style="color:#aaa; display:block; margin-top:5px; font-size:10px;">Mega Veritabanında 60'tan fazla Avrupa takımı mevcuttur.</small>
         </div>
 
         <div id="teamLogosControl" class="control-group hidden-control">
@@ -390,7 +381,7 @@ Arsenal | 22:00 | Manchester City</textarea>
         <div class="control-group" style="border: 2px solid #555;">
             <label>Sayfa / Filigran Adı</label>
             <input type="text" id="watermarkInput" value="Skor Ağı" oninput="updateContent()">
-            <label style="margin-top: 10px; color: var(--primary-color);">Filigran Konumu (Yer Yönü)</label>
+            <label style="margin-top: 10px; color: var(--primary-color);">Filigran Konumu</label>
             <select id="watermarkPosition" onchange="updateContent()">
                 <option value="wm-bottom-center">⬇️ Alt Orta (Klasik)</option>
                 <option value="wm-top-center">⬆️ Üst Orta</option>
@@ -429,13 +420,11 @@ Arsenal | 22:00 | Manchester City</textarea>
                             <div class="md-center-col">
                                 <div class="md-time" id="displayMdTime">19:00</div>
                                 <div class="md-date" id="displayMdDate">12 MART PAZAR</div>
-                                
                                 <div class="md-combined-pill" id="displayMdCombinedPill">
                                     <div class="md-combined-item" id="displayMdStadiumWrap"><span>🏟️</span> <span id="displayMdStadium" style="color:#eee;">Şükrü Saracoğlu Stadyumu</span></div>
                                     <div class="md-combined-divider" id="displayMdDivider"></div>
                                     <div class="md-combined-item" id="displayMdBroadcasterWrap"><span>📺</span> <span id="displayMdBroadcaster">beIN Sports 1</span></div>
                                 </div>
-
                             </div>
                             <div class="md-team-col">
                                 <img id="mdAwayLogo" class="md-logo" src="https://upload.wikimedia.org/wikipedia/commons/f/f6/Galatasaray_Sports_Club_Logo.png" crossorigin="anonymous">
@@ -489,10 +478,9 @@ Arsenal | 22:00 | Manchester City</textarea>
             </div>
         </div>
     </div>
+
     <script>
         let manualLogos = {};
-        
-        // 🛡️ HAFIZA KALKANI (Logoları ezmeyi engeller)
         let lastMdHome = "";
         let lastMdAway = "";
 
@@ -516,113 +504,33 @@ Arsenal | 22:00 | Manchester City</textarea>
         }
 
         const localLogoMap = {
-            "arsenal": "Arsenal_FC.svg",
-            "manchester city, man city": "Manchester_City_FC_badge.svg",
-            "manchester united, man united": "Manchester_United_FC_crest.svg",
-            "real madrid": "Real_Madrid_CF.svg",
-            "barcelona, barça": "FC_Barcelona.svg",
-            "bayern münih, bayern munich": "FC_Bayern_München_logo.svg",
-            "galatasaray, gs": "Galatasaray_Sports_Club_Logo.png",
-            "fenerbahçe, fenerbahce, fb": "Fenerbahçe_SK.png",
-            "beşiktaş, besiktas, bjk": "Besiktas_JK.png",
-            "trabzonspor, ts": "Trabzonspor.png"
+            "arsenal": "Arsenal_FC.svg", "manchester city, man city": "Manchester_City_FC_badge.svg", "manchester united, man united": "Manchester_United_FC_crest.svg", "real madrid": "Real_Madrid_CF.svg", "barcelona, barça": "FC_Barcelona.svg", "bayern münih, bayern munich": "FC_Bayern_München_logo.svg", "galatasaray, gs": "Galatasaray_Sports_Club_Logo.png", "fenerbahçe, fenerbahce, fb": "Fenerbahçe_SK.png", "beşiktaş, besiktas, bjk": "Besiktas_JK.png", "trabzonspor, ts": "Trabzonspor.png"
         };
 
         function getTeamLogo(name) {
             let lowerName = name.toLocaleLowerCase('tr-TR').trim();
             if (manualLogos[lowerName]) return manualLogos[lowerName];
-            
             const source = document.getElementById('logoSourceInput') ? document.getElementById('logoSourceInput').value : 'wiki';
+            
             if(source === 'local') {
-                for (let keys in localLogoMap) {
-                    let aliases = keys.split(',');
-                    for (let alias of aliases) { 
-                        if (lowerName === alias.trim() || lowerName.includes(alias.trim())) { return "logolar/" + localLogoMap[keys]; } 
-                    }
-                }
+                for (let keys in localLogoMap) { let aliases = keys.split(','); for (let alias of aliases) { if (lowerName === alias.trim() || lowerName.includes(alias.trim())) { return "logolar/" + localLogoMap[keys]; } } }
                 return "logolar/" + normalizeForFolder(lowerName) + ".png";
             }
 
             const wikis = {
-                "galatasaray, gs": "upload.wikimedia.org/wikipedia/commons/f/f6/Galatasaray_Sports_Club_Logo.png",
-                "fenerbahçe, fenerbahce, fb": "upload.wikimedia.org/wikipedia/tr/8/86/Fenerbah%C3%A7e_SK.png",
-                "beşiktaş, besiktas, bjk": "upload.wikimedia.org/wikipedia/commons/0/08/Be%C5%9Fikta%C5%9F_Logo_Be%C5%9Fikta%C5%9F_Amblem_Be%C5%9Fikta%C5%9F_BJK.png",
-                "trabzonspor, ts": "upload.wikimedia.org/wikipedia/tr/a/ab/TrabzonsporAmblemi.png",
-                "başakşehir, basaksehir": "upload.wikimedia.org/wikipedia/tr/b/b3/Medipol_Ba%C5%9Fak%C5%9Fehir_FK_logosu.png",
-                "kasımpaşa, kasimpasa": "upload.wikimedia.org/wikipedia/tr/1/1a/Kasimpa%C5%9Fa_SK_logo.png",
-                "sivasspor": "upload.wikimedia.org/wikipedia/tr/9/90/Sivasspor.png",
-                "antalyaspor": "upload.wikimedia.org/wikipedia/tr/c/cd/Antalyaspor_logo.png",
-                "alanyaspor": "upload.wikimedia.org/wikipedia/tr/6/67/Alanyaspor_logo.png",
-                "adana demirspor, ads": "upload.wikimedia.org/wikipedia/tr/2/2f/Adanademirspor.png",
-                "göztepe, goztepe": "upload.wikimedia.org/wikipedia/tr/4/4b/Goztepe_logo.png",
-                "samsunspor": "upload.wikimedia.org/wikipedia/tr/c/cd/Samsunspor_logo.png",
-                "kocaelispor": "upload.wikimedia.org/wikipedia/tr/4/4c/Kocaelispor_logosu.png",
-                "sakaryaspor": "upload.wikimedia.org/wikipedia/tr/b/b0/Sakaryaspor.png",
-                "ankaragücü, ankaragucu": "upload.wikimedia.org/wikipedia/tr/0/05/MKE_Ankarag%C3%BCc%C3%BC_logo.png",
-                "gençlerbirliği, genclerbirligi": "upload.wikimedia.org/wikipedia/tr/7/76/Gen%C3%A7lerbirli%C4%9Fi_SK_logo.png",
-                "eyüpspor, eyupspor": "upload.wikimedia.org/wikipedia/tr/8/87/Ey%C3%BCpspor_logo.png",
-                "arsenal": "upload.wikimedia.org/wikipedia/en/5/53/Arsenal_FC.svg",
-                "manchester city, man city": "upload.wikimedia.org/wikipedia/en/e/eb/Manchester_City_FC_badge.svg",
-                "manchester united, man united, m. united": "upload.wikimedia.org/wikipedia/en/7/7a/Manchester_United_FC_crest.svg",
-                "liverpool, liverpool fc": "upload.wikimedia.org/wikipedia/en/0/0c/Liverpool_FC.svg",
-                "chelsea": "upload.wikimedia.org/wikipedia/en/c/cc/Chelsea_FC.svg",
-                "tottenham, spurs": "upload.wikimedia.org/wikipedia/en/b/b4/Tottenham_Hotspur.svg",
-                "aston villa, villa": "upload.wikimedia.org/wikipedia/en/9/9f/Aston_Villa_logo.svg",
-                "newcastle, newcastle united": "upload.wikimedia.org/wikipedia/en/5/56/Newcastle_United_Logo.svg",
-                "real madrid": "upload.wikimedia.org/wikipedia/en/5/56/Real_Madrid_CF.svg",
-                "barcelona, barça, barca": "upload.wikimedia.org/wikipedia/en/4/47/FC_Barcelona_%28crest%29.svg",
-                "atletico madrid, a. madrid": "upload.wikimedia.org/wikipedia/en/f/f4/Atletico_Madrid_2017_logo.svg",
-                "sevilla": "upload.wikimedia.org/wikipedia/en/3/3b/Sevilla_FC_logo.svg",
-                "real sociedad": "upload.wikimedia.org/wikipedia/en/f/f1/Real_Sociedad_logo.svg",
-                "athletic club, athletic bilbao": "upload.wikimedia.org/wikipedia/en/9/9a/Athletic_Club_logo.svg",
-                "girona": "upload.wikimedia.org/wikipedia/en/9/90/Girona_FC_logo.svg",
-                "real betis, betis": "upload.wikimedia.org/wikipedia/en/1/13/Real_Betis_logo.svg",
-                "juventus, juve": "upload.wikimedia.org/wikipedia/commons/1/15/Juventus_FC_2017_logo.svg",
-                "inter, inter milan": "upload.wikimedia.org/wikipedia/commons/0/05/FC_Internazionale_Milano_2021.svg",
-                "milan, ac milan": "upload.wikimedia.org/wikipedia/commons/d/d0/Logo_of_AC_Milan.svg",
-                "napoli": "upload.wikimedia.org/wikipedia/commons/2/28/SSC_Napoli_Logo.svg",
-                "roma, as roma": "upload.wikimedia.org/wikipedia/en/f/f7/AS_Roma_logo_%282017%29.svg",
-                "atalanta": "upload.wikimedia.org/wikipedia/en/6/66/AtalantaBC.svg",
-                "lazio": "upload.wikimedia.org/wikipedia/en/e/e4/SS_Lazio.svg",
-                "bologna": "upload.wikimedia.org/wikipedia/en/5/5b/Bologna_F.C._1909_logo.svg",
-                "fiorentina": "upload.wikimedia.org/wikipedia/commons/7/79/ACF_Fiorentina_2.svg",
-                "bayern münih, bayern munich, bayern": "upload.wikimedia.org/wikipedia/commons/1/1b/FC_Bayern_M%C3%BCnchen_logo_%282017%29.svg",
-                "dortmund, borussia dortmund, bvb": "upload.wikimedia.org/wikipedia/commons/6/67/Borussia_Dortmund_logo.svg",
-                "leverkusen, bayer leverkusen": "upload.wikimedia.org/wikipedia/en/5/59/Bayer_04_Leverkusen_logo.svg",
-                "leipzig, rb leipzig": "upload.wikimedia.org/wikipedia/en/0/04/RB_Leipzig_2014_logo.svg",
-                "stuttgart": "upload.wikimedia.org/wikipedia/commons/e/eb/VfB_Stuttgart_1893_Logo.svg",
-                "eintracht frankfurt, frankfurt": "upload.wikimedia.org/wikipedia/commons/0/04/Eintracht_Frankfurt_Logo.svg",
-                "hoffenheim": "upload.wikimedia.org/wikipedia/commons/e/e7/Logo_TSG_Hoffenheim.svg",
-                "psg, paris saint-germain": "upload.wikimedia.org/wikipedia/en/a/a7/Paris_Saint-Germain_F.C..svg",
-                "marsilya, marseille": "upload.wikimedia.org/wikipedia/en/4/43/Olympique_de_Marseille_logo.svg",
-                "monaco, as monaco": "upload.wikimedia.org/wikipedia/en/b/ba/AS_Monaco_FC.svg",
-                "lille, losc, lille osc": "upload.wikimedia.org/wikipedia/en/6/6f/Lille_OSC_2018_logo.svg",
-                "lyon": "upload.wikimedia.org/wikipedia/en/c/c6/Olympique_Lyonnais.svg",
-                "brest": "upload.wikimedia.org/wikipedia/en/0/06/Stade_Brestois_29_logo.svg",
-                "nice": "upload.wikimedia.org/wikipedia/en/2/2e/OGC_Nice_logo.svg",
-                "sporting, sporting cp": "upload.wikimedia.org/wikipedia/en/e/e2/Sporting_Clube_de_Portugal_logo.svg",
-                "benfica": "upload.wikimedia.org/wikipedia/en/a/a2/SL_Benfica_logo.svg",
-                "porto": "upload.wikimedia.org/wikipedia/en/f/f1/FC_Porto_logo.svg",
-                "ajax": "upload.wikimedia.org/wikipedia/en/7/79/Ajax_Amsterdam_logo.svg",
-                "psv, psv eindhoven": "upload.wikimedia.org/wikipedia/en/0/05/PSV_Eindhoven.svg",
-                "feyenoord": "upload.wikimedia.org/wikipedia/commons/2/24/Feyenoord_logo.svg",
-                "az alkmaar": "upload.wikimedia.org/wikipedia/commons/e/e0/AZ_Alkmaar.svg",
-                "twente": "upload.wikimedia.org/wikipedia/en/e/e3/FC_Twente_logo.svg",
-                "celtic": "upload.wikimedia.org/wikipedia/en/3/35/Celtic_FC.svg",
-                "rangers": "upload.wikimedia.org/wikipedia/en/4/43/Rangers_FC.svg",
-                "club brugge": "upload.wikimedia.org/wikipedia/en/d/d0/Club_Brugge_KV_logo.svg",
-                "shakhtar, shakhtar donetsk": "upload.wikimedia.org/wikipedia/en/a/a1/FC_Shakhtar_Donetsk.svg",
-                "dinamo zagreb": "upload.wikimedia.org/wikipedia/en/0/07/GNK_Dinamo_Zagreb_logo.svg",
-                "salzburg, red bull salzburg": "upload.wikimedia.org/wikipedia/en/7/77/FC_Red_Bull_Salzburg_logo.svg",
-                "young boys": "upload.wikimedia.org/wikipedia/en/6/6b/BSC_Young_Boys_logo.svg",
-                "sparta prag, sparta praha": "upload.wikimedia.org/wikipedia/en/2/28/AC_Sparta_Prague_logo.svg",
-                "slavia prag, slavia praha": "upload.wikimedia.org/wikipedia/en/3/34/SK_Slavia_Praha_logo.svg"
+                "galatasaray, gs": "upload.wikimedia.org/wikipedia/commons/f/f6/Galatasaray_Sports_Club_Logo.png", "fenerbahçe, fenerbahce, fb": "upload.wikimedia.org/wikipedia/tr/8/86/Fenerbah%C3%A7e_SK.png", "beşiktaş, besiktas, bjk": "upload.wikimedia.org/wikipedia/commons/0/08/Be%C5%9Fikta%C5%9F_Logo_Be%C5%9Fikta%C5%9F_Amblem_Be%C5%9Fikta%C5%9F_BJK.png", "trabzonspor, ts": "upload.wikimedia.org/wikipedia/tr/a/ab/TrabzonsporAmblemi.png", "başakşehir, basaksehir": "upload.wikimedia.org/wikipedia/tr/b/b3/Medipol_Ba%C5%9Fak%C5%9Fehir_FK_logosu.png", "kasımpaşa, kasimpasa": "upload.wikimedia.org/wikipedia/tr/1/1a/Kasimpa%C5%9Fa_SK_logo.png", "sivasspor": "upload.wikimedia.org/wikipedia/tr/9/90/Sivasspor.png", "antalyaspor": "upload.wikimedia.org/wikipedia/tr/c/cd/Antalyaspor_logo.png", "alanyaspor": "upload.wikimedia.org/wikipedia/tr/6/67/Alanyaspor_logo.png", "adana demirspor, ads": "upload.wikimedia.org/wikipedia/tr/2/2f/Adanademirspor.png", "göztepe, goztepe": "upload.wikimedia.org/wikipedia/tr/4/4b/Goztepe_logo.png", "samsunspor": "upload.wikimedia.org/wikipedia/tr/c/cd/Samsunspor_logo.png", "kocaelispor": "upload.wikimedia.org/wikipedia/tr/4/4c/Kocaelispor_logosu.png", "sakaryaspor": "upload.wikimedia.org/wikipedia/tr/b/b0/Sakaryaspor.png", "ankaragücü, ankaragucu": "upload.wikimedia.org/wikipedia/tr/0/05/MKE_Ankarag%C3%BCc%C3%BC_logo.png", "gençlerbirliği, genclerbirligi": "upload.wikimedia.org/wikipedia/tr/7/76/Gen%C3%A7lerbirli%C4%9Fi_SK_logo.png", "eyüpspor, eyupspor": "upload.wikimedia.org/wikipedia/tr/8/87/Ey%C3%BCpspor_logo.png",
+                "arsenal": "upload.wikimedia.org/wikipedia/en/5/53/Arsenal_FC.svg", "manchester city, man city": "upload.wikimedia.org/wikipedia/en/e/eb/Manchester_City_FC_badge.svg", "manchester united, man united, m. united": "upload.wikimedia.org/wikipedia/en/7/7a/Manchester_United_FC_crest.svg", "liverpool, liverpool fc": "upload.wikimedia.org/wikipedia/en/0/0c/Liverpool_FC.svg", "chelsea": "upload.wikimedia.org/wikipedia/en/c/cc/Chelsea_FC.svg", "tottenham, spurs": "upload.wikimedia.org/wikipedia/en/b/b4/Tottenham_Hotspur.svg", "aston villa, villa": "upload.wikimedia.org/wikipedia/en/9/9f/Aston_Villa_logo.svg", "newcastle, newcastle united": "upload.wikimedia.org/wikipedia/en/5/56/Newcastle_United_Logo.svg",
+                "real madrid": "upload.wikimedia.org/wikipedia/en/5/56/Real_Madrid_CF.svg", "barcelona, barça, barca": "upload.wikimedia.org/wikipedia/en/4/47/FC_Barcelona_%28crest%29.svg", "atletico madrid, a. madrid": "upload.wikimedia.org/wikipedia/en/f/f4/Atletico_Madrid_2017_logo.svg", "sevilla": "upload.wikimedia.org/wikipedia/en/3/3b/Sevilla_FC_logo.svg", "real sociedad": "upload.wikimedia.org/wikipedia/en/f/f1/Real_Sociedad_logo.svg", "athletic club, athletic bilbao": "upload.wikimedia.org/wikipedia/en/9/9a/Athletic_Club_logo.svg", "girona": "upload.wikimedia.org/wikipedia/en/9/90/Girona_FC_logo.svg", "real betis, betis": "upload.wikimedia.org/wikipedia/en/1/13/Real_Betis_logo.svg",
+                "juventus, juve": "upload.wikimedia.org/wikipedia/commons/1/15/Juventus_FC_2017_logo.svg", "inter, inter milan": "upload.wikimedia.org/wikipedia/commons/0/05/FC_Internazionale_Milano_2021.svg", "milan, ac milan": "upload.wikimedia.org/wikipedia/commons/d/d0/Logo_of_AC_Milan.svg", "napoli": "upload.wikimedia.org/wikipedia/commons/2/28/SSC_Napoli_Logo.svg", "roma, as roma": "upload.wikimedia.org/wikipedia/en/f/f7/AS_Roma_logo_%282017%29.svg", "atalanta": "upload.wikimedia.org/wikipedia/en/6/66/AtalantaBC.svg", "lazio": "upload.wikimedia.org/wikipedia/en/e/e4/SS_Lazio.svg", "bologna": "upload.wikimedia.org/wikipedia/en/5/5b/Bologna_F.C._1909_logo.svg", "fiorentina": "upload.wikimedia.org/wikipedia/commons/7/79/ACF_Fiorentina_2.svg",
+                "bayern münih, bayern munich, bayern": "upload.wikimedia.org/wikipedia/commons/1/1b/FC_Bayern_M%C3%BCnchen_logo_%282017%29.svg", "dortmund, borussia dortmund, bvb": "upload.wikimedia.org/wikipedia/commons/6/67/Borussia_Dortmund_logo.svg", "leverkusen, bayer leverkusen": "upload.wikimedia.org/wikipedia/en/5/59/Bayer_04_Leverkusen_logo.svg", "leipzig, rb leipzig": "upload.wikimedia.org/wikipedia/en/0/04/RB_Leipzig_2014_logo.svg", "stuttgart": "upload.wikimedia.org/wikipedia/commons/e/eb/VfB_Stuttgart_1893_Logo.svg", "eintracht frankfurt, frankfurt": "upload.wikimedia.org/wikipedia/commons/0/04/Eintracht_Frankfurt_Logo.svg", "hoffenheim": "upload.wikimedia.org/wikipedia/commons/e/e7/Logo_TSG_Hoffenheim.svg",
+                "psg, paris saint-germain": "upload.wikimedia.org/wikipedia/en/a/a7/Paris_Saint-Germain_F.C..svg", "marsilya, marseille": "upload.wikimedia.org/wikipedia/en/4/43/Olympique_de_Marseille_logo.svg", "monaco, as monaco": "upload.wikimedia.org/wikipedia/en/b/ba/AS_Monaco_FC.svg", "lille, losc, lille osc": "upload.wikimedia.org/wikipedia/en/6/6f/Lille_OSC_2018_logo.svg", "lyon": "upload.wikimedia.org/wikipedia/en/c/c6/Olympique_Lyonnais.svg", "brest": "upload.wikimedia.org/wikipedia/en/0/06/Stade_Brestois_29_logo.svg", "nice": "upload.wikimedia.org/wikipedia/en/2/2e/OGC_Nice_logo.svg",
+                "sporting, sporting cp": "upload.wikimedia.org/wikipedia/en/e/e2/Sporting_Clube_de_Portugal_logo.svg", "benfica": "upload.wikimedia.org/wikipedia/en/a/a2/SL_Benfica_logo.svg", "porto": "upload.wikimedia.org/wikipedia/en/f/f1/FC_Porto_logo.svg", "ajax": "upload.wikimedia.org/wikipedia/en/7/79/Ajax_Amsterdam_logo.svg", "psv, psv eindhoven": "upload.wikimedia.org/wikipedia/en/0/05/PSV_Eindhoven.svg", "feyenoord": "upload.wikimedia.org/wikipedia/commons/2/24/Feyenoord_logo.svg", "az alkmaar": "upload.wikimedia.org/wikipedia/commons/e/e0/AZ_Alkmaar.svg", "twente": "upload.wikimedia.org/wikipedia/en/e/e3/FC_Twente_logo.svg",
+                "celtic": "upload.wikimedia.org/wikipedia/en/3/35/Celtic_FC.svg", "rangers": "upload.wikimedia.org/wikipedia/en/4/43/Rangers_FC.svg", "club brugge": "upload.wikimedia.org/wikipedia/en/d/d0/Club_Brugge_KV_logo.svg", "shakhtar, shakhtar donetsk": "upload.wikimedia.org/wikipedia/en/a/a1/FC_Shakhtar_Donetsk.svg", "dinamo zagreb": "upload.wikimedia.org/wikipedia/en/0/07/GNK_Dinamo_Zagreb_logo.svg", "salzburg, red bull salzburg": "upload.wikimedia.org/wikipedia/en/7/77/FC_Red_Bull_Salzburg_logo.svg", "young boys": "upload.wikimedia.org/wikipedia/en/6/6b/BSC_Young_Boys_logo.svg", "sparta prag, sparta praha": "upload.wikimedia.org/wikipedia/en/2/28/AC_Sparta_Prague_logo.svg", "slavia prag, slavia praha": "upload.wikimedia.org/wikipedia/en/3/34/SK_Slavia_Praha_logo.svg"
             };
+
             for (let keys in wikis) {
                 let aliases = keys.split(',');
-                for (let alias of aliases) { 
-                    if (lowerName === alias.trim() || lowerName.includes(alias.trim())) { return "https://wsrv.nl/?url=" + wikis[keys] + "&w=150&output=png"; } 
-                }
+                for (let alias of aliases) { if (lowerName === alias.trim() || lowerName.includes(alias.trim())) { return "https://wsrv.nl/?url=" + wikis[keys] + "&w=150&output=png"; } }
             }
             return "cdn-icons-png.flaticon.com/512/1975/1975003.png"; 
         }
@@ -644,10 +552,7 @@ Arsenal | 22:00 | Manchester City</textarea>
         window.onload = function() { 
             loadFromLocal(); 
             updateTemplateUI(); 
-            if(document.getElementById('mdHomeInput')) {
-                lastMdHome = document.getElementById('mdHomeInput').value;
-                lastMdAway = document.getElementById('mdAwayInput').value;
-            }
+            if(document.getElementById('mdHomeInput')) { lastMdHome = document.getElementById('mdHomeInput').value; lastMdAway = document.getElementById('mdAwayInput').value; }
         };
         
         function insertIcon(icon, targetId) { const input = document.getElementById(targetId); input.value += " " + icon; updateContent(); }
@@ -683,10 +588,7 @@ Arsenal | 22:00 | Manchester City</textarea>
             if(format === 'story') { canvas.classList.remove('format-post'); canvas.classList.add('format-story'); wrapper.classList.remove('wrapper-post'); wrapper.classList.add('wrapper-story'); } 
             else { canvas.classList.remove('format-story'); canvas.classList.add('format-post'); wrapper.classList.remove('wrapper-story'); wrapper.classList.add('wrapper-post'); }
             
-            // Format değişince filigran CSS classları tetiklensin diye yeniden çalıştır:
-            if(document.getElementById('watermarkPosition')) {
-                document.getElementById('displayWatermark').className = 'watermark ' + document.getElementById('watermarkPosition').value;
-            }
+            if(document.getElementById('watermarkPosition')) { document.getElementById('displayWatermark').className = 'watermark ' + document.getElementById('watermarkPosition').value; }
             saveToLocal();
         }
 
@@ -699,8 +601,6 @@ Arsenal | 22:00 | Manchester City</textarea>
 
         function updateContent() {
             saveToLocal();
-            
-            // 🏷️ FİLİGRAN KONUM MOTORU
             if(document.getElementById('watermarkInput')) {
                 document.getElementById('displayWatermark').innerText = document.getElementById('watermarkInput').value;
                 const pos = document.getElementById('watermarkPosition').value;
@@ -725,8 +625,10 @@ Arsenal | 22:00 | Manchester City</textarea>
                 const currentMdAway = document.getElementById('mdAwayInput').value;
                 document.getElementById('displayMdHomeName').innerText = currentMdHome;
                 document.getElementById('displayMdAwayName').innerText = currentMdAway;
+                
                 if(currentMdHome !== lastMdHome) { document.getElementById('mdHomeLogo').src = getTeamLogo(currentMdHome); lastMdHome = currentMdHome; }
                 if(currentMdAway !== lastMdAway) { document.getElementById('mdAwayLogo').src = getTeamLogo(currentMdAway); lastMdAway = currentMdAway; }
+                
                 document.getElementById('displayMdTime').innerText = document.getElementById('mdTimeInput').value;
                 document.getElementById('displayMdDate').innerText = document.getElementById('mdDateInput').value;
                 
@@ -760,10 +662,13 @@ Arsenal | 22:00 | Manchester City</textarea>
             if(document.getElementById('homeLineupInput')) { let hLineup = ''; document.getElementById('homeLineupInput').value.split('\n').forEach(row => { let p = row.split('|'); if(p.length > 1) hLineup += `<div class="lineup-player-row"><div class="num">${p[0].trim()}</div><div class="name">${p[1].trim()}</div></div>`; else hLineup += `<div class="lineup-player-row"><div class="name">${row}</div></div>`; }); document.getElementById('displayHomeLineup').innerHTML = hLineup; let aLineup = ''; document.getElementById('awayLineupInput').value.split('\n').forEach(row => { let p = row.split('|'); if(p.length > 1) aLineup += `<div class="lineup-player-row"><div class="num">${p[0].trim()}</div><div class="name">${p[1].trim()}</div></div>`; else aLineup += `<div class="lineup-player-row"><div class="name">${row}</div></div>`; }); document.getElementById('displayAwayLineup').innerHTML = aLineup; }
             if(document.getElementById('newsBadgeInput')) { document.getElementById('displayNewsBadge').innerText = document.getElementById('newsBadgeInput').value; document.getElementById('displayNewsTitle').innerText = document.getElementById('newsTitleInput').value; document.getElementById('displayNewsBody').innerHTML = document.getElementById('newsBodyInput').value.replace(/\n/g, '<br>'); }
             if(document.getElementById('scoreInput')) { document.getElementById('displayScore').innerText = document.getElementById('scoreInput').value; document.getElementById('displayHomeScorers').innerHTML = document.getElementById('homeScorersInput').value.replace(/\n/g, '<br>'); document.getElementById('displayAwayScorers').innerHTML = document.getElementById('awayScorersInput').value.replace(/\n/g, '<br>'); }
+            if(document.getElementById('s1Input')) { let statsHtml = ''; for(let i=1; i<=3; i++) { const inputEl = document.getElementById('s' + i + 'Input'); if(!inputEl) continue; const val = inputEl.value.split('|').map(c => c.trim()); if(val.length >= 4) statsHtml += `<div class="stat-row"><div class="stat-title">${val[0]}</div><div class="stat-bar-container"><div class="s-val">${val[1]}</div><div class="s-bar-bg"><div class="s-bar-home" style="width:${val[3]}%"></div><div class="s-bar-away" style="width:${100 - parseInt(val[3])}%"></div></div><div class="s-val r">${val[2]}</div></div></div>`; } document.getElementById('displayStatsList').innerHTML = statsHtml; }
+            if(document.getElementById('motmNameInput')) { document.getElementById('displayMotmName').innerText = document.getElementById('motmNameInput').value; document.getElementById('displayMotmRating').innerText = document.getElementById('motmRatingInput').value; let motmHtml = ''; for(let i=1; i<=3; i++) { const inputEl = document.getElementById('motmS' + i + 'Input'); if(!inputEl) continue; const val = inputEl.value.split('|'); if(val.length > 1) motmHtml += `<div class="motm-stat-box"><span class="motm-s-val">${val[0].trim()}</span><span class="motm-s-lbl">${val[1].trim()}</span></div>`; } document.getElementById('displayMotmStats').innerHTML = motmHtml; }
             if(document.getElementById('injuryListInput')) { let injHtml = ''; document.getElementById('injuryListInput').value.split('\n').forEach(row => { let p = row.split('|'); if(p.length > 1) injHtml += `<div>❌ ${p[0].trim()} <span class="reason">(${p[1].trim()})</span></div>`; }); document.getElementById('displayInjuryList').innerHTML = injHtml; }
             if(document.getElementById('standingsInput')) { let stHtml = ''; let stRows = document.getElementById('standingsInput').value.split('\n').filter(r => r.trim() !== ''); stRows.forEach(row => { const cols = row.split('|').map(c => c.trim()); if(cols.length >= 5) stHtml += `<tr><td>${cols[0]}</td><td class="team-cell"><img src="${getTeamLogo(cols[1])}" crossorigin="anonymous" class="table-logo"> ${cols[1]}</td><td>${cols[2]}</td><td>${cols[3]}</td><td>${cols[4]}</td></tr>`; }); document.getElementById('displayStandings').innerHTML = stHtml; if (stRows.length > 10 && document.getElementById('templateType').value === 'standings') { document.getElementById('view-standings').classList.add('compact-mode'); document.getElementById('layout-center').classList.add('compact-padding'); } else if(document.getElementById('templateType').value === 'standings') { document.getElementById('view-standings').classList.remove('compact-mode'); document.getElementById('layout-center').classList.remove('compact-padding'); } }
             if(document.getElementById('fixturesInput')) { let fixHtml = ''; document.getElementById('fixturesInput').value.split('\n').filter(r => r.trim() !== '').forEach(row => { const cols = row.split('|').map(c => c.trim()); if(cols.length >= 3) fixHtml += `<div class="fixture-item"><div class="f-team"><img src="${getTeamLogo(cols[0])}" crossorigin="anonymous" class="table-logo"> ${cols[0]}</div><div class="f-time">${cols[1]}</div><div class="f-team away">${cols[2]} <img src="${getTeamLogo(cols[2])}" crossorigin="anonymous" class="table-logo"></div></div>`; }); document.getElementById('displayFixtures').innerHTML = fixHtml; }
-            if(document.getElementById('trTagInput')) { document.getElementById('displayTrTag').innerText = document.getElementById('trTagInput').value; document.getElementById('displayTrName').innerText = document.getElementById('trNameInput').value; const det1 = document.getElementById('trDet1Input').value.split('|'); if(det1.length>1) document.getElementById('displayTrDet1').innerHTML = `${det1[0]}: <span>${det1[1]}</span>`; const det2 = document.getElementById('trDet2Input').value.split('|'); if(det2.length>1) document.getElementById('displayTrDet2').innerHTML = `${det2[0]}: <span>${det2[1]}</span>`; document.getElementById('displayTrDesc').innerText = document.getElementById('trDescInput').value; }
+            if(document.getElementById('trTagInput')) { document.getElementById('displayTrTag').innerText = document.getElementById('trTagInput').value; document.getElementById('displayTrName').innerText = document.getElementById('trNameInput').value; const det1 = document.getElementById('trDet1Input').value.split('|'); if(det1.length>1) document.getElementById('displayTrDet1').innerHTML = `${det1[0]}: <span>${det1[1]}</span>`; const trDet2Input = document.getElementById('trDet2Input'); if(trDet2Input){ const det2 = trDet2Input.value.split('|'); if(det2.length>1) document.getElementById('displayTrDet2').innerHTML = `${det2[0]}: <span>${det2[1]}</span>`; } const trDescInput = document.getElementById('trDescInput'); if(trDescInput) { document.getElementById('displayTrDesc').innerText = trDescInput.value; } }
+            if(document.getElementById('quoteTextInput')) { document.getElementById('displayQuoteText').innerText = document.getElementById('quoteTextInput').value; document.getElementById('displayQuoteAuthor').innerText = document.getElementById('quoteAuthorInput').value; const roleEl = document.getElementById('quoteRoleInput'); if(roleEl){ const role = roleEl.value; document.getElementById('displayQuoteRole').innerText = role ? `| ${role}` : ""; } }
         }
 
         function updateTheme() {
@@ -779,7 +684,7 @@ Arsenal | 22:00 | Manchester City</textarea>
             const canvas = document.getElementById('exportCanvas');
             
             document.querySelectorAll('.sidebar .control-group').forEach(el => {
-                if(el.id && el.id !== 'formatType' && el.id !== 'themeType' && el.id !== 'logoSourceInput' && !el.classList.contains('manual-logo-panel')) el.classList.add('hidden-control');
+                if(el.id && el.id !== 'formatType' && el.id !== 'themeType' && el.id !== 'logoSourceInput' && !el.classList.contains('manual-logo-panel') && el.id !== 'watermarkPosition') el.classList.add('hidden-control');
             });
             const manualLogoPanel = document.querySelector('.manual-logo-panel');
             if(['standings', 'fixtures', 'matchups', 'topscorers', 'odds', 'radar', 'form_guide'].includes(template)) { manualLogoPanel.style.display = 'block'; } else { manualLogoPanel.style.display = 'none'; }
