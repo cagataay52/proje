@@ -3,14 +3,14 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Skor Ağı İçerik Motoru - V31 Mega Avrupa Veritabanı</title>
+    <title>Skor Ağı İçerik Motoru - V31 Mega Avrupa Sürümü</title>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800;900&display=swap" rel="stylesheet">
     <style>
         :root { --primary-color: #FF6B00; --plate-bg: rgba(15, 15, 15, 0.75); --plate-border: rgba(255, 255, 255, 0.15); --overlay-dark: rgba(0, 0, 0, 0.95); --overlay-light: rgba(0, 0, 0, 0.4); }
         body { font-family: 'Montserrat', sans-serif; background-color: #050505; color: #ffffff; margin: 0; display: flex; height: 100vh; overflow: hidden; }
 
-        /* --- SOL PANEL (KONTROLLER) --- */
+        /* --- SOL PANEL --- */
         .sidebar { width: 450px; background-color: #111; padding: 25px; overflow-y: auto; border-right: 1px solid #222; z-index: 10; }
         .sidebar h2 { color: var(--primary-color); text-align: center; font-weight: 900; letter-spacing: 2px; text-shadow: 0 0 10px rgba(255,107,0,0.3); }
         .control-group { margin-bottom: 20px; background: #1a1a1a; padding: 15px; border-radius: 12px; border: 1px solid #2a2a2a; }
@@ -31,7 +31,6 @@
         
         .ai-btn { width: 100%; padding: 10px; background: linear-gradient(45deg, #8A2387, #E94057, #F27121); color: white; border: none; border-radius: 8px; font-weight: 800; cursor: pointer; margin-top: 5px; transition: 0.2s; }
         .ai-btn:hover { filter: brightness(1.2); }
-
         .hidden-control { display: none !important; }
 
         /* --- SAĞ PANEL & FORMATLAR --- */
@@ -74,7 +73,7 @@
         .view-block.active { display: block; }
         .center-title { font-size: 48px; font-weight: 900; text-align: center; margin-bottom: 30px; text-transform: uppercase; letter-spacing: 2px; color: var(--primary-color); }
 
-        /* --- İÇERİK TASARIMLARI (Tümü Korumada) --- */
+        /* --- SIKIŞTIRILMIŞ İÇERİK TASARIMLARI CSS --- */
         .lineup-container{display:flex;justify-content:space-between;width:100%} .lineup-col{width:48%;display:flex;flex-direction:column;align-items:center} .lineup-logo{width:140px;height:140px;object-fit:contain;margin-bottom:25px;transition:filter 0.3s;} .lineup-list{display:flex;flex-direction:column;gap:10px;width:100%} .lineup-player-row{display:flex;align-items:center;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.05);padding:8px 15px;border-radius:12px;width:100%;box-sizing:border-box;box-shadow:inset 0 0 10px rgba(0,0,0,.2)} .lineup-player-row .num{background:var(--primary-color);color:#fff;width:40px;height:40px;display:flex;justify-content:center;align-items:center;border-radius:50%;font-weight:900;font-size:20px;margin-right:15px;flex-shrink:0;box-shadow:0 3px 8px rgba(0,0,0,.5)} .lineup-player-row .name{font-size:24px;font-weight:700;color:#fff;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis} .lineup-col:last-child .lineup-player-row{flex-direction:row-reverse} .lineup-col:last-child .lineup-player-row .num{margin-right:0;margin-left:15px}
         .tweet-card{background:rgba(15,15,15,.8);backdrop-filter:blur(25px);border:1px solid var(--plate-border);border-left:8px solid var(--primary-color);border-radius:25px;padding:40px 50px;width:100%;box-shadow:0 20px 50px rgba(0,0,0,.8);box-sizing:border-box} .tw-header{display:flex;align-items:center;gap:20px;margin-bottom:25px} .tw-avatar{width:90px;height:90px;border-radius:50%;object-fit:cover;border:3px solid var(--plate-border)} .tw-names{display:flex;flex-direction:column} .tw-name{font-size:34px;font-weight:900;color:#fff;display:flex;align-items:center;gap:8px} .tw-verified{color:var(--primary-color);font-size:28px} .tw-handle{font-size:24px;font-weight:600;color:#aaa} .tw-body{font-size:38px;font-weight:600;line-height:1.4;color:#fff;margin-bottom:25px;word-wrap:break-word;overflow-wrap:break-word;white-space:pre-wrap} .tw-footer{font-size:22px;font-weight:600;color:#888;border-top:1px solid rgba(255,255,255,.1);padding-top:20px}
         .matchup-list{display:flex;flex-direction:column;gap:20px;width:100%} .matchup-card{display:flex;justify-content:space-between;align-items:center;padding:20px 30px;background:rgba(0,0,0,.6);border:1px solid rgba(255,255,255,.1);border-radius:20px;box-shadow:inset 0 0 20px rgba(0,0,0,.5)} .m-team{display:flex;align-items:center;gap:15px;width:42%} .m-team.away{justify-content:flex-end} .m-logo{width:75px;height:75px;flex-shrink:0;object-fit:contain;transition:filter 0.3s;} .m-name{font-size:28px;font-weight:900;line-height:1.1;text-transform:uppercase;text-shadow:0 5px 10px rgba(0,0,0,.5);flex:1;word-wrap:break-word} .m-team:not(.away) .m-name{text-align:left} .m-team.away .m-name{text-align:right} .m-vs{font-size:22px;font-weight:900;color:#fff;background:var(--primary-color);padding:10px 20px;border-radius:12px;text-transform:uppercase;letter-spacing:2px;box-shadow:0 5px 15px rgba(0,0,0,.5);text-align:center;flex-shrink:0;z-index:2}
@@ -189,7 +188,7 @@
         </div>
 
         <div id="lineupControls" class="control-group hidden-control">
-            <label>Üst Başlık (Boş bırakırsanız gizlenir)</label><input type="text" id="lineupTitleInput" value="İLK 11'LER" oninput="updateContent()">
+            <label>Üst Başlık</label><input type="text" id="lineupTitleInput" value="İLK 11'LER" oninput="updateContent()">
             <label style="margin-top: 10px;">Ev Kadrosu (No | İsim)</label><textarea id="homeLineupInput" rows="6" oninput="updateContent()">1 | Muslera
 23 | Kaan
 6 | Davinson
@@ -204,7 +203,7 @@
 
         <div id="lineup_visualControls" class="control-group hidden-control">
             <label>Üst Başlık</label><input type="text" id="lineupVisTitleInput" value="SAHA DİZİLİŞİ" oninput="updateContent()">
-            <label style="margin-top:10px;">Saha Dizilişi (Aşağıdan Yukarıya Doğru - Virgülle Ayır)</label>
+            <label style="margin-top:10px;">Saha Dizilişi</label>
             <textarea id="pitchInput" rows="6" oninput="updateContent()">Muslera
 Boey, Nelsson, Abdülkerim, Angelino
 Torreira, Mertens, Ndombele
@@ -377,8 +376,7 @@ Arsenal | 22:00 | Manchester City</textarea>
                     <div id="view-matchups" class="view-block"><div class="center-title" id="displayMatchupsTitle">ÇEYREK FİNAL EŞLEŞMELERİ</div><div class="matchup-list" id="displayMatchups"></div></div>
                     <div id="view-standings" class="view-block"><div class="center-title" id="displayStandingsTitle">PUAN DURUMU</div><table class="standings-table"><thead><tr><th>#</th><th>TAKIM</th><th>O</th><th>AV</th><th>P</th></tr></thead><tbody id="displayStandings"></tbody></table></div>
                     <div id="view-fixtures" class="view-block"><div class="center-title" id="displayFixturesTitle">GÜNÜN MAÇLARI</div><div class="fixture-list" id="displayFixtures"></div></div>
-                    
-                    <div id="view-lineup" class="view-block"><div class="center-title" id="displayLineupTitle">İLK 11'LER</div><div class="lineup-container"><div class="lineup-col"><img id="homeLogo2" class="lineup-logo" src="https://upload.wikimedia.org/wikipedia/en/thumb/f/f4/Atletico_Madrid_2017_logo.svg/200px-Atletico_Madrid_2017_logo.svg.png" crossorigin="anonymous"><div class="lineup-list" id="displayHomeLineup"></div></div><div class="lineup-col"><img id="awayLogo2" class="lineup-logo" src="https://upload.wikimedia.org/wikipedia/tr/thumb/6/6d/Tottenham_Hotspur.svg/200px-Tottenham_Hotspur.svg.png" crossorigin="anonymous"><div class="lineup-list" id="displayAwayLineup"></div></div></div></div>
+                    <div id="view-lineup" class="view-block active"><div class="center-title" id="displayLineupTitle">İLK 11'LER</div><div class="lineup-container"><div class="lineup-col"><img id="homeLogo2" class="lineup-logo" src="https://upload.wikimedia.org/wikipedia/en/thumb/f/f4/Atletico_Madrid_2017_logo.svg/200px-Atletico_Madrid_2017_logo.svg.png" crossorigin="anonymous"><div class="lineup-list" id="displayHomeLineup"></div></div><div class="lineup-col"><img id="awayLogo2" class="lineup-logo" src="https://upload.wikimedia.org/wikipedia/tr/thumb/6/6d/Tottenham_Hotspur.svg/200px-Tottenham_Hotspur.svg.png" crossorigin="anonymous"><div class="lineup-list" id="displayAwayLineup"></div></div></div></div>
                     <div id="view-injury" class="view-block"><div class="injury-icon">⚠️</div><div class="injury-title" id="displayInjuryTitle">KAMP KADROSUNDA YOK</div><div class="injury-list" id="displayInjuryList"></div></div>
                 </div>
 
@@ -387,7 +385,7 @@ Arsenal | 22:00 | Manchester City</textarea>
                     <div class="transfer-glass-box" id="view-transfer"><div class="tr-tag" id="displayTrTag">ÖZEL HABER</div><div class="tr-name" id="displayTrName">V. OSIMHEN</div><div class="tr-detail" id="displayTrDet1">Bedel: <span>Kiralık</span></div><div class="tr-detail" id="displayTrDet2">Sözleşme: <span>2025</span></div><div style="font-size:24px; font-style:italic; margin-top:25px; line-height:1.5;" id="displayTrDesc">"Anlaşma tamamlandı."</div></div>
                 </div>
 
-                <div id="layout-news" class="layout-wrapper plate-news active">
+                <div id="layout-news" class="layout-wrapper plate-news">
                     <div class="news-header-bar"><div class="news-flashing-dot"></div><div class="news-badge-text" id="displayNewsBadge">SON DAKİKA</div></div>
                     <div class="news-content-area"><div class="news-image-container"><img id="newsImg" src="https://images.unsplash.com/photo-1518605368461-1ee7e5b2228e?q=80&w=1000&auto=format&fit=crop" crossorigin="anonymous"></div><div class="news-text-wrapper"><div class="news-title-text" id="displayNewsTitle">MOURINHO'DAN FLAŞ SÖZLER!</div><div class="news-body-text" id="displayNewsBody">Tecrübeli teknik adam, basın toplantısında iddialara yanıt verdi.</div></div></div>
                 </div>
@@ -403,9 +401,7 @@ Arsenal | 22:00 | Manchester City</textarea>
             </div>
         </div>
     </div>
-
     <script>
-        // 💾 AKILLI HAFIZA (AUTO-SAVE)
         let manualLogos = {};
 
         function saveToLocal() {
@@ -427,7 +423,6 @@ Arsenal | 22:00 | Manchester City</textarea>
             if (manualLogos[lowerName]) return manualLogos[lowerName];
             
             const wikis = {
-                // Türkiye
                 "galatasaray, gs": "upload.wikimedia.org/wikipedia/commons/f/f6/Galatasaray_Sports_Club_Logo.png",
                 "fenerbahçe, fenerbahce, fb": "upload.wikimedia.org/wikipedia/tr/8/86/Fenerbah%C3%A7e_SK.png",
                 "beşiktaş, besiktas, bjk": "upload.wikimedia.org/wikipedia/commons/0/08/Be%C5%9Fikta%C5%9F_Logo_Be%C5%9Fikta%C5%9F_Amblem_Be%C5%9Fikta%C5%9F_BJK.png",
@@ -445,8 +440,6 @@ Arsenal | 22:00 | Manchester City</textarea>
                 "ankaragücü, ankaragucu": "upload.wikimedia.org/wikipedia/tr/0/05/MKE_Ankarag%C3%BCc%C3%BC_logo.png",
                 "gençlerbirliği, genclerbirligi": "upload.wikimedia.org/wikipedia/tr/7/76/Gen%C3%A7lerbirli%C4%9Fi_SK_logo.png",
                 "eyüpspor, eyupspor": "upload.wikimedia.org/wikipedia/tr/8/87/Ey%C3%BCpspor_logo.png",
-                
-                // İngiltere (Premier League)
                 "arsenal": "upload.wikimedia.org/wikipedia/en/5/53/Arsenal_FC.svg",
                 "manchester city, man city": "upload.wikimedia.org/wikipedia/en/e/eb/Manchester_City_FC_badge.svg",
                 "manchester united, man united, m. united": "upload.wikimedia.org/wikipedia/en/7/7a/Manchester_United_FC_crest.svg",
@@ -455,8 +448,6 @@ Arsenal | 22:00 | Manchester City</textarea>
                 "tottenham, spurs": "upload.wikimedia.org/wikipedia/en/b/b4/Tottenham_Hotspur.svg",
                 "aston villa, villa": "upload.wikimedia.org/wikipedia/en/9/9f/Aston_Villa_logo.svg",
                 "newcastle, newcastle united": "upload.wikimedia.org/wikipedia/en/5/56/Newcastle_United_Logo.svg",
-                
-                // İspanya (La Liga)
                 "real madrid": "upload.wikimedia.org/wikipedia/en/5/56/Real_Madrid_CF.svg",
                 "barcelona, barça, barca": "upload.wikimedia.org/wikipedia/en/4/47/FC_Barcelona_%28crest%29.svg",
                 "atletico madrid, a. madrid": "upload.wikimedia.org/wikipedia/en/f/f4/Atletico_Madrid_2017_logo.svg",
@@ -465,8 +456,6 @@ Arsenal | 22:00 | Manchester City</textarea>
                 "athletic club, athletic bilbao": "upload.wikimedia.org/wikipedia/en/9/9a/Athletic_Club_logo.svg",
                 "girona": "upload.wikimedia.org/wikipedia/en/9/90/Girona_FC_logo.svg",
                 "real betis, betis": "upload.wikimedia.org/wikipedia/en/1/13/Real_Betis_logo.svg",
-                
-                // İtalya (Serie A)
                 "juventus, juve": "upload.wikimedia.org/wikipedia/commons/1/15/Juventus_FC_2017_logo.svg",
                 "inter, inter milan": "upload.wikimedia.org/wikipedia/commons/0/05/FC_Internazionale_Milano_2021.svg",
                 "milan, ac milan": "upload.wikimedia.org/wikipedia/commons/d/d0/Logo_of_AC_Milan.svg",
@@ -476,8 +465,6 @@ Arsenal | 22:00 | Manchester City</textarea>
                 "lazio": "upload.wikimedia.org/wikipedia/en/e/e4/SS_Lazio.svg",
                 "bologna": "upload.wikimedia.org/wikipedia/en/5/5b/Bologna_F.C._1909_logo.svg",
                 "fiorentina": "upload.wikimedia.org/wikipedia/commons/7/79/ACF_Fiorentina_2.svg",
-                
-                // Almanya (Bundesliga)
                 "bayern münih, bayern munich, bayern": "upload.wikimedia.org/wikipedia/commons/1/1b/FC_Bayern_M%C3%BCnchen_logo_%282017%29.svg",
                 "dortmund, borussia dortmund, bvb": "upload.wikimedia.org/wikipedia/commons/6/67/Borussia_Dortmund_logo.svg",
                 "leverkusen, bayer leverkusen": "upload.wikimedia.org/wikipedia/en/5/59/Bayer_04_Leverkusen_logo.svg",
@@ -485,8 +472,6 @@ Arsenal | 22:00 | Manchester City</textarea>
                 "stuttgart": "upload.wikimedia.org/wikipedia/commons/e/eb/VfB_Stuttgart_1893_Logo.svg",
                 "eintracht frankfurt, frankfurt": "upload.wikimedia.org/wikipedia/commons/0/04/Eintracht_Frankfurt_Logo.svg",
                 "hoffenheim": "upload.wikimedia.org/wikipedia/commons/e/e7/Logo_TSG_Hoffenheim.svg",
-                
-                // Fransa (Ligue 1)
                 "psg, paris saint-germain": "upload.wikimedia.org/wikipedia/en/a/a7/Paris_Saint-Germain_F.C..svg",
                 "marsilya, marseille": "upload.wikimedia.org/wikipedia/en/4/43/Olympique_de_Marseille_logo.svg",
                 "monaco, as monaco": "upload.wikimedia.org/wikipedia/en/b/ba/AS_Monaco_FC.svg",
@@ -494,8 +479,6 @@ Arsenal | 22:00 | Manchester City</textarea>
                 "lyon": "upload.wikimedia.org/wikipedia/en/c/c6/Olympique_Lyonnais.svg",
                 "brest": "upload.wikimedia.org/wikipedia/en/0/06/Stade_Brestois_29_logo.svg",
                 "nice": "upload.wikimedia.org/wikipedia/en/2/2e/OGC_Nice_logo.svg",
-                
-                // Portekiz & Hollanda
                 "sporting, sporting cp": "upload.wikimedia.org/wikipedia/en/e/e2/Sporting_Clube_de_Portugal_logo.svg",
                 "benfica": "upload.wikimedia.org/wikipedia/en/a/a2/SL_Benfica_logo.svg",
                 "porto": "upload.wikimedia.org/wikipedia/en/f/f1/FC_Porto_logo.svg",
@@ -504,8 +487,6 @@ Arsenal | 22:00 | Manchester City</textarea>
                 "feyenoord": "upload.wikimedia.org/wikipedia/commons/2/24/Feyenoord_logo.svg",
                 "az alkmaar": "upload.wikimedia.org/wikipedia/commons/e/e0/AZ_Alkmaar.svg",
                 "twente": "upload.wikimedia.org/wikipedia/en/e/e3/FC_Twente_logo.svg",
-                
-                // Diğer Avrupa
                 "celtic": "upload.wikimedia.org/wikipedia/en/3/35/Celtic_FC.svg",
                 "rangers": "upload.wikimedia.org/wikipedia/en/4/43/Rangers_FC.svg",
                 "club brugge": "upload.wikimedia.org/wikipedia/en/d/d0/Club_Brugge_KV_logo.svg",
