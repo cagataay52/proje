@@ -3,14 +3,14 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Skor Ağı İçerik Motoru - V28 GitHub Repo Sürümü</title>
+    <title>Skor Ağı İçerik Motoru - V29 Yerel Kütüphane</title>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800;900&display=swap" rel="stylesheet">
     <style>
         :root { --primary-color: #FF6B00; --plate-bg: rgba(15, 15, 15, 0.75); --plate-border: rgba(255, 255, 255, 0.15); --overlay-dark: rgba(0, 0, 0, 0.95); --overlay-light: rgba(0, 0, 0, 0.4); }
         body { font-family: 'Montserrat', sans-serif; background-color: #050505; color: #ffffff; margin: 0; display: flex; height: 100vh; overflow: hidden; }
 
-        /* --- SOL PANEL --- */
+        /* --- SOL PANEL (KONTROLLER) --- */
         .sidebar { width: 450px; background-color: #111; padding: 25px; overflow-y: auto; border-right: 1px solid #222; z-index: 10; }
         .sidebar h2 { color: var(--primary-color); text-align: center; font-weight: 900; letter-spacing: 2px; text-shadow: 0 0 10px rgba(255,107,0,0.3); }
         .control-group { margin-bottom: 20px; background: #1a1a1a; padding: 15px; border-radius: 12px; border: 1px solid #2a2a2a; }
@@ -20,14 +20,14 @@
         .icon-btn-group { display: flex; gap: 5px; margin-bottom: 8px; }
         .icon-btn { background: #2a2a2a; border: 1px solid #444; color: white; border-radius: 5px; cursor: pointer; padding: 5px 10px; font-size: 14px; transition: 0.2s; }
         .icon-btn:hover { background: var(--primary-color); border-color: var(--primary-color); }
-        
         .manual-logo-panel { border: 2px dashed var(--primary-color) !important; padding: 15px !important; margin-bottom: 30px !important; background: rgba(255,107,0,0.05) !important;}
+        
         button.download-btn { width: 100%; padding: 20px; background: linear-gradient(45deg, var(--primary-color), #cc5500); color: white; border: none; border-radius: 12px; font-size: 18px; font-weight: 900; cursor: pointer; text-transform: uppercase; margin-bottom: 40px; transition: 0.2s; box-shadow: 0 10px 20px rgba(0,0,0,0.5); }
         button.download-btn:hover { filter: brightness(1.2); transform: translateY(-2px); }
         button.download-btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
         .hidden-control { display: none !important; }
 
-        /* --- SAĞ PANEL --- */
+        /* --- SAĞ PANEL & FORMATLAR --- */
         .preview-container { flex: 1; display: flex; justify-content: center; align-items: center; background: #000; overflow: auto; padding: 20px; }
         .canvas-wrapper { position: relative; transition: all 0.3s ease; }
         .wrapper-post { width: 540px; height: 675px; } 
@@ -49,7 +49,7 @@
         .mode-side .canvas-overlay { background: linear-gradient(to right, var(--overlay-dark) 0%, var(--overlay-light) 45%, transparent 75%); }
         .mode-newspaper .canvas-overlay { background: #f4f1ea !important; }
 
-        /* --- LAYOUTS --- */
+        /* --- DÜZEN YÖNETİCİLERİ --- */
         .layout-wrapper { position: absolute; z-index: 2; display: none; }
         .layout-wrapper.active { display: flex; }
         .plate-bottom { position: absolute; left: 0; right: 0; margin: 0 auto; width: 900px; background: var(--plate-bg); backdrop-filter: blur(25px); border: 1px solid var(--plate-border); border-top: 3px solid var(--primary-color); border-radius: 40px; padding: 50px 40px; flex-direction: column; align-items: center; box-shadow: 0 30px 60px rgba(0,0,0,0.7); }
@@ -96,7 +96,7 @@
 <body>
 
     <div class="sidebar">
-        <h2>🔥 SKOR AĞI V28</h2>
+        <h2>🔥 SKOR AĞI V29</h2>
         
         <div class="control-group" style="border-color: var(--primary-color);">
             <label style="color: var(--primary-color);">Görsel Formatı</label>
@@ -156,7 +156,7 @@
                 <option value="local">📁 Yerel Klasör (GitHub 'logolar' Klasörü)</option>
                 <option value="wiki">🌍 Otomatik (Wikipedia / İnternet)</option>
             </select>
-            <small style="color:#aaa; display:block; margin-top:5px; font-size:10px;">Yerel seçerseniz, girdiğiniz takım adını örn: "logolar/fenerbahce.png" olarak arar.</small>
+            <small style="color:#aaa; display:block; margin-top:5px; font-size:10px;">Özel isimli dosyalarınız için sayfanın altındaki 'localLogoMap' kodunu düzenleyebilirsiniz.</small>
         </div>
 
         <div id="teamLogosControl" class="control-group hidden-control">
@@ -166,7 +166,7 @@
         </div>
 
         <div id="lineupControls" class="control-group hidden-control">
-            <label>Üst Başlık (Boş bırakırsanız gizlenir)</label><input type="text" id="lineupTitleInput" value="İLK 11'LER" oninput="updateContent()">
+            <label>Üst Başlık</label><input type="text" id="lineupTitleInput" value="İLK 11'LER" oninput="updateContent()">
             <label style="margin-top: 10px;">Ev Kadrosu (No | İsim)</label><textarea id="homeLineupInput" rows="6" oninput="updateContent()">1 | Muslera
 23 | Kaan
 6 | Davinson
@@ -180,19 +180,17 @@
         </div>
 
         <div id="tweetControls" class="control-group hidden-control">
-            <label>Üst Başlık (Boş bırakırsanız gizlenir)</label><input type="text" id="tweetTitleInput" value="SOSYAL MEDYADA GÜNDEM" oninput="updateContent()">
-            <label style="margin-top:5px;">İsim & Soyisim</label><input type="text" id="twNameInput" value="Fabrizio Romano" oninput="updateContent()">
-            <label style="margin-top:5px;">Kullanıcı Adı (@)</label><input type="text" id="twHandleInput" value="@FabrizioRomano" oninput="updateContent()">
-            <label style="margin-top:5px;">Profil Fotoğrafı</label><input type="file" accept="image/*" onchange="loadImage(event, 'twAvatarImg')">
-            <label style="margin-top:5px;">Tweet Metni</label><textarea id="twBodyInput" rows="4" oninput="updateContent()">🚨 BREAKING: Anlaşma sağlandı! Here we go! 🇹🇷✈️
-
-Oyuncu bugün sağlık kontrollerinden geçmek için uçacak.</textarea>
+            <label>Üst Başlık</label><input type="text" id="tweetTitleInput" value="SOSYAL MEDYADA GÜNDEM" oninput="updateContent()">
+            <label style="margin-top:5px;">İsim</label><input type="text" id="twNameInput" value="Fabrizio Romano" oninput="updateContent()">
+            <label style="margin-top:5px;">Kullanıcı Adı</label><input type="text" id="twHandleInput" value="@FabrizioRomano" oninput="updateContent()">
+            <label style="margin-top:5px;">Profil Foto</label><input type="file" accept="image/*" onchange="loadImage(event, 'twAvatarImg')">
+            <label style="margin-top:5px;">Tweet</label><textarea id="twBodyInput" rows="4" oninput="updateContent()">🚨 BREAKING: Anlaşma sağlandı! Here we go! 🇹🇷✈️</textarea>
             <label style="margin-top:5px;">Tarih/Saat</label><input type="text" id="twDateInput" value="10:30 PM · 12 Mar 2026" oninput="updateContent()">
         </div>
 
         <div id="lineup_visualControls" class="control-group hidden-control">
-            <label>Üst Başlık (Boş bırakırsanız gizlenir)</label><input type="text" id="lineupVisTitleInput" value="SAHA DİZİLİŞİ" oninput="updateContent()">
-            <label style="margin-top:10px;">Saha Dizilişi (Aşağıdan Yukarıya Doğru - Virgülle Ayır)</label>
+            <label>Üst Başlık</label><input type="text" id="lineupVisTitleInput" value="SAHA DİZİLİŞİ" oninput="updateContent()">
+            <label style="margin-top:10px;">Saha Dizilişi</label>
             <textarea id="pitchInput" rows="6" oninput="updateContent()">Muslera
 Boey, Nelsson, Abdülkerim, Angelino
 Torreira, Mertens, Ndombele
@@ -200,7 +198,7 @@ Tete, Icardi, Zaha</textarea>
         </div>
 
         <div id="comparisonControls" class="control-group hidden-control">
-            <label>Üst Başlık (Boş bırakırsanız gizlenir)</label><input type="text" id="compTitleInput" value="OYUNCU KARŞILAŞTIRMASI" oninput="updateContent()">
+            <label>Üst Başlık</label><input type="text" id="compTitleInput" value="OYUNCU KARŞILAŞTIRMASI" oninput="updateContent()">
             <label style="margin-top: 10px;">1. Oyuncu Adı</label><input type="text" id="compP1NameInput" value="ICARDI" oninput="updateContent()">
             <label style="margin-top: 5px;">1. Resim</label><input type="file" accept="image/*" onchange="loadImage(event, 'compP1Img')">
             <hr style="border-color:#333; margin: 15px 0;">
@@ -221,37 +219,34 @@ Tete, Icardi, Zaha</textarea>
 
         <div id="standingsControls" class="control-group hidden-control">
             <label>Üst Başlık</label><input type="text" id="standingsTitleInput" value="PUAN DURUMU" oninput="updateContent()">
-            <label style="margin-top:10px;">Puan Durumu (Sıra | Takım | O | Av | P)</label>
+            <label style="margin-top:10px;">Puan Durumu</label>
             <textarea id="standingsInput" rows="8" oninput="updateContent()">1 | Galatasaray | 8 | +15 | 22
 2 | Fenerbahçe | 8 | +12 | 20</textarea>
         </div>
 
         <div id="fixturesControls" class="control-group hidden-control">
             <label>Üst Başlık</label><input type="text" id="fixturesTitleInput" value="GÜNÜN MAÇLARI" oninput="updateContent()">
-            <label style="margin-top:10px;">Maçlar (Ev | Saat | Dep)</label>
-            <textarea id="fixturesInput" rows="4" oninput="updateContent()">Galatasaray | 20:00 | Beşiktaş
-Arsenal | 22:00 | Manchester City</textarea>
+            <label style="margin-top:10px;">Maçlar</label>
+            <textarea id="fixturesInput" rows="4" oninput="updateContent()">Galatasaray | 20:00 | Beşiktaş</textarea>
         </div>
 
         <div id="matchupsControls" class="control-group hidden-control">
             <label>Üst Başlık</label><input type="text" id="matchupsTitleInput" value="ÇEYREK FİNAL EŞLEŞMELERİ" oninput="updateContent()">
-            <label style="margin-top: 10px;">Eşleşmeler (Takım 1 | Orta | Takım 2)</label>
+            <label style="margin-top: 10px;">Eşleşmeler (T1 | Orta | T2)</label>
             <textarea id="matchupsInput" rows="6" oninput="updateContent()">Real Madrid | VS | Manchester City</textarea>
         </div>
 
         <div id="radarControls" class="control-group hidden-control">
             <label>Üst Başlık</label><input type="text" id="radarTitleInput" value="GELECEK 3 MAÇ" oninput="updateContent()">
-            <label style="margin-top:5px;">Maçlar (Rakip | Ev/Dep | Tarih)</label>
-            <textarea id="radarInput" rows="4" oninput="updateContent()">Kasımpaşa | (D) | 12 Mart
-Bayern Münih | (E) | 15 Mart</textarea>
+            <label style="margin-top:5px;">Maçlar</label>
+            <textarea id="radarInput" rows="4" oninput="updateContent()">Kasımpaşa | (D) | 12 Mart</textarea>
         </div>
 
         <div id="form_guideControls" class="control-group hidden-control">
             <label>Üst Başlık</label><input type="text" id="formGuideTitleInput" value="TAKIM FORM DURUMU" oninput="updateContent()">
-            <label style="margin-top:10px;">Eşleşme (Takım 1 | Orta | Takım 2)</label>
-            <input type="text" id="formMatchInput" value="Arsenal | SON 5 MAÇ | Man City" oninput="updateContent()">
+            <label style="margin-top:10px;">Eşleşme</label><input type="text" id="formMatchInput" value="Arsenal | SON 5 MAÇ | Man City" oninput="updateContent()">
             <label style="margin-top:10px;">Takım 1 Form (W,D,L)</label><input type="text" id="form1Input" value="W,W,W,D,W" oninput="updateContent()">
-            <label style="margin-top:10px;">Takım 2 Form (W,D,L)</label><input type="text" id="form2Input" value="W,D,L,W,W" oninput="updateContent()">
+            <label style="margin-top:10px;">Takım 2 Form</label><input type="text" id="form2Input" value="W,D,L,W,W" oninput="updateContent()">
         </div>
 
         <div id="market_valueControls" class="control-group hidden-control">
@@ -278,12 +273,12 @@ Bayern Münih | (E) | 15 Mart</textarea>
         <div id="newspaperControls" class="control-group hidden-control">
             <label>Manşet</label><input type="text" id="newsPaperHeadline" value="TARİHİ ZAFER!" oninput="updateContent()">
             <label style="margin-top:5px;">Fotoğraf</label><input type="file" accept="image/*" onchange="loadImage(event, 'newsPaperImg')">
-            <label style="margin-top:5px;">Metin</label><textarea id="newsPaperBody" rows="5" oninput="updateContent()">Temsilcimiz, Avrupa'nın dev takımını deplasmanda devirdi...</textarea>
+            <label style="margin-top:5px;">Metin</label><textarea id="newsPaperBody" rows="5" oninput="updateContent()">Temsilcimiz, deplasmanda devirerek tarih yazdı...</textarea>
         </div>
 
         <div id="commentControls" class="control-group hidden-control">
             <label>Yorum Sahibi</label><input type="text" id="cmtUserInput" value="@skor_agi_takipcisi" oninput="updateContent()">
-            <label style="margin-top:5px;">Metin</label><textarea id="cmtBodyInput" rows="4" oninput="updateContent()">"Bu takım bu sene o kupayı bu stadyuma getirecek!"</textarea>
+            <label style="margin-top:5px;">Metin</label><textarea id="cmtBodyInput" rows="4" oninput="updateContent()">"Bu takım kupayı getirecek!"</textarea>
         </div>
 
         <div id="newsControls" class="control-group hidden-control">
@@ -295,20 +290,18 @@ Bayern Münih | (E) | 15 Mart</textarea>
 
         <div id="matchControls" class="control-group hidden-control">
             <label>Skor</label><input type="text" id="scoreInput" value="5 - 2" oninput="updateContent()">
-            <label style="margin-top: 20px;">Ev Sahibi Olayları</label><textarea id="homeScorersInput" rows="3" oninput="updateContent()">M. Llorente ⚽ 6'</textarea>
+            <label style="margin-top: 20px;">Ev Olayları</label><textarea id="homeScorersInput" rows="3" oninput="updateContent()">M. Llorente ⚽ 6'</textarea>
             <label style="margin-top: 10px;">Dep Olayları</label><textarea id="awayScorersInput" rows="3" oninput="updateContent()">P. Porro ⚽ 20'</textarea>
         </div>
 
         <div id="statsControls" class="control-group hidden-control">
-            <label>Veriler (Başlık | Ev | Dep | EvYüzde)</label>
-            <input type="text" id="s1Input" value="TOPLA OYNAMA | %60 | %40 | 60" oninput="updateContent()">
-            <input type="text" id="s2Input" value="TOPLAM ŞUT | 15 | 8 | 65" oninput="updateContent()" style="margin-top:5px;">
+            <label>Veriler</label><input type="text" id="s1Input" value="TOPLA OYNAMA | %60 | %40 | 60" oninput="updateContent()"><input type="text" id="s2Input" value="TOPLAM ŞUT | 15 | 8 | 65" oninput="updateContent()" style="margin-top:5px;">
         </div>
 
         <div id="motmControls" class="control-group hidden-control">
-            <label>Oyuncu Adı</label><input type="text" id="motmNameInput" value="V. OSIMHEN" oninput="updateContent()">
+            <label>Oyuncu</label><input type="text" id="motmNameInput" value="V. OSIMHEN" oninput="updateContent()">
             <label style="margin-top: 10px;">Puan</label><input type="text" id="motmRatingInput" value="9.8" oninput="updateContent()">
-            <label style="margin-top: 10px;">İst 1</label><input type="text" id="motmS1Input" value="2 | GOL" oninput="updateContent()">
+            <label style="margin-top: 10px;">İst</label><input type="text" id="motmS1Input" value="2 | GOL" oninput="updateContent()">
         </div>
 
         <div id="quoteControls" class="control-group hidden-control">
@@ -322,27 +315,23 @@ Bayern Münih | (E) | 15 Mart</textarea>
         </div>
 
         <div id="transferControls" class="control-group hidden-control">
-            <label>Oyuncu Resmi (PNG)</label><input type="file" accept="image/*" onchange="loadImage(event, 'transferPlayerImg')">
+            <label>Resim</label><input type="file" accept="image/*" onchange="loadImage(event, 'transferPlayerImg')">
             <label style="margin-top: 10px;">Etiket</label><input type="text" id="trTagInput" value="ÖZEL HABER" oninput="updateContent()">
             <label style="margin-top: 10px;">İsim</label><input type="text" id="trNameInput" value="V. OSIMHEN" oninput="updateContent()">
-            <label style="margin-top: 10px;">Detay 1</label><input type="text" id="trDet1Input" value="Bedel | Kiralık" oninput="updateContent()">
-            <label style="margin-top: 10px;">Detay 2</label><input type="text" id="trDet2Input" value="Sözleşme | 2025" oninput="updateContent()">
+            <label style="margin-top: 10px;">Detay</label><input type="text" id="trDet1Input" value="Bedel | Kiralık" oninput="updateContent()">
         </div>
 
         <div class="control-group">
-            <label>Sayfa / Filigran Adı</label>
-            <input type="text" id="watermarkInput" value="Skor Ağı" oninput="updateContent()">
+            <label>Sayfa Adı</label><input type="text" id="watermarkInput" value="Skor Ağı" oninput="updateContent()">
         </div>
 
         <div class="control-group manual-logo-panel">
-            <label style="color: var(--primary-color); text-align:center; font-size:13px;">ANLIK MANUEL LOGO EKLE ➕</label>
-            <label style="margin-top:10px;">Takım İsmi (Kutudakiyle BİREBİR aynı yazın)</label>
-            <input type="text" id="manualTeamName" placeholder="Örn: Beşiktaş">
-            <label style="margin-top:10px;">Logo Yükle (Şeffaf PNG)</label>
-            <input type="file" accept="image/*" onchange="uploadManualLogo(event)">
+            <label style="color: var(--primary-color); text-align:center; font-size:13px;">ANLIK MANUEL LOGO ➕</label>
+            <label style="margin-top:10px;">Takım İsmi</label><input type="text" id="manualTeamName" placeholder="Örn: Beşiktaş">
+            <label style="margin-top:10px;">Logo Yükle</label><input type="file" accept="image/*" onchange="uploadManualLogo(event)">
         </div>
 
-        <button class="download-btn" id="dlBtn" onclick="downloadImage()">📸 GÖRSELİ İNDİR (HD)</button>
+        <button class="download-btn" id="dlBtn" onclick="downloadImage()">📸 GÖRSELİ İNDİR</button>
     </div>
 
     <div class="preview-container">
@@ -365,8 +354,8 @@ Bayern Münih | (E) | 15 Mart</textarea>
                     <div id="view-champion" class="view-block"><div class="champ-container"><div class="champ-icon">🏆</div><div class="champ-title" id="displayChampTitle">ŞAMPİYON</div><img id="homeLogo4" class="champ-team-logo" src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/f6/Galatasaray_Sports_Club_Logo.png/300px-Galatasaray_Sports_Club_Logo.png" crossorigin="anonymous"><div class="champ-subtitle" id="displayChampSub">2023 - 2024 SÜPER LİG SEZONU</div></div></div>
                     <div id="view-odds" class="view-block"><div class="matchup-list" id="displayOddsMatch"></div><div class="odds-container" id="displayOdds1"></div><div class="odds-container" id="displayOdds2" style="margin-top: 15px;"></div></div>
                     <div id="view-form_guide" class="view-block"><div class="center-title" id="displayFormGuideTitle">TAKIM FORM DURUMU</div><div class="matchup-list" id="displayFormMatch"></div><div class="form-guide-container" id="displayFormGuide"></div></div>
-                    <div id="view-tweet" class="view-block"><div class="center-title" id="displayTweetTitle">SOSYAL MEDYADA GÜNDEM</div><div class="tweet-card"><div class="tw-header"><img id="twAvatarImg" class="tw-avatar" src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?q=80&w=200&auto=format&fit=crop" crossorigin="anonymous"><div class="tw-names"><div class="tw-name"><span id="displayTwName">Fabrizio Romano</span> <span class="tw-verified">✔</span></div><div class="tw-handle" id="displayTwHandle">@FabrizioRomano</div></div></div><div class="tw-body" id="displayTwBody">🚨 BREAKING: Anlaşma sağlandı!</div><div class="tw-footer" id="displayTwDate">10:30 PM · 12 Mar 2026</div></div></div>
-                    <div id="view-comment" class="view-block"><div class="comment-card"><div class="comment-quote">"</div><div class="comment-text" id="displayCmtBody">"Bu takım bu sene o kupayı bu stadyuma getirecek!"</div><div class="comment-user" id="displayCmtUser">@skor_agi_takipcisi</div></div></div>
+                    <div id="view-tweet" class="view-block"><div class="center-title" id="displayTweetTitle">SOSYAL MEDYADA GÜNDEM</div><div class="tweet-card"><div class="tw-header"><img id="twAvatarImg" class="tw-avatar" src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?q=80&w=200&auto=format&fit=crop" crossorigin="anonymous"><div class="tw-names"><div class="tw-name"><span id="displayTwName">Fabrizio Romano</span> <span class="tw-verified">✔</span></div><div class="tw-handle" id="displayTwHandle">@FabrizioRomano</div></div></div><div class="tw-body" id="displayTwBody">🚨 BREAKING: Anlaşma sağlandı!</div><div class="tw-footer" id="displayTwDate">10:30 PM</div></div></div>
+                    <div id="view-comment" class="view-block"><div class="comment-card"><div class="comment-quote">"</div><div class="comment-text" id="displayCmtBody">"Bu takım bu sene o kupayı getirecek!"</div><div class="comment-user" id="displayCmtUser">@skor_agi_takipcisi</div></div></div>
                     <div id="view-topscorers" class="view-block"><div class="center-title" id="displayTopScorersTitle">GOL KRALLIĞI</div><table class="scorers-table"><thead><tr><th>#</th><th>OYUNCU</th><th>TAKIM</th><th>İSTATİSTİK</th></tr></thead><tbody id="displayTopScorers"></tbody></table></div>
                     <div id="view-comparison" class="view-block"><div class="center-title" id="displayCompTitle">OYUNCU KARŞILAŞTIRMASI</div><div class="comp-header"><div class="comp-player"><img id="compP1Img" class="comp-img" src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/f6/Galatasaray_Sports_Club_Logo.png/200px-Galatasaray_Sports_Club_Logo.png" crossorigin="anonymous"><div class="comp-name" id="displayCompP1Name">ICARDI</div></div><div class="comp-vs">VS</div><div class="comp-player"><img id="compP2Img" class="comp-img" src="https://upload.wikimedia.org/wikipedia/tr/thumb/8/86/Fenerbah%C3%A7e_SK.png/200px-Fenerbah%C3%A7e_SK.png" crossorigin="anonymous"><div class="comp-name" id="displayCompP2Name">DZEKO</div></div></div><div class="comp-stats-container" id="displayCompStats"></div></div>
                     <div id="view-matchups" class="view-block"><div class="center-title" id="displayMatchupsTitle">ÇEYREK FİNAL EŞLEŞMELERİ</div><div class="matchup-list" id="displayMatchups"></div></div>
@@ -387,7 +376,7 @@ Bayern Münih | (E) | 15 Mart</textarea>
 
                 <div id="layout-news" class="layout-wrapper plate-news">
                     <div class="news-header-bar"><div class="news-flashing-dot"></div><div class="news-badge-text" id="displayNewsBadge">SON DAKİKA</div></div>
-                    <div class="news-content-area"><div class="news-image-container"><img id="newsImg" src="https://images.unsplash.com/photo-1518605368461-1ee7e5b2228e?q=80&w=1000&auto=format&fit=crop" crossorigin="anonymous"></div><div class="news-text-wrapper"><div class="news-title-text" id="displayNewsTitle">MOURINHO'DAN FLAŞ SÖZLER!</div><div class="news-body-text" id="displayNewsBody">Tecrübeli teknik adam, maç sonu basın toplantısında transfer iddialarına yanıt verdi.</div></div></div>
+                    <div class="news-content-area"><div class="news-image-container"><img id="newsImg" src="https://images.unsplash.com/photo-1518605368461-1ee7e5b2228e?q=80&w=1000&auto=format&fit=crop" crossorigin="anonymous"></div><div class="news-text-wrapper"><div class="news-title-text" id="displayNewsTitle">MOURINHO'DAN FLAŞ SÖZLER!</div><div class="news-body-text" id="displayNewsBody">Tecrübeli teknik adam, basın toplantısında iddialara yanıt verdi.</div></div></div>
                 </div>
 
                 <div id="layout-newspaper" class="layout-wrapper plate-newspaper">
@@ -418,43 +407,59 @@ Bayern Münih | (E) | 15 Mart</textarea>
             if(data) { for(let key in data) { if(document.getElementById(key)) document.getElementById(key).value = data[key]; } }
         }
 
-        // Klasör İsmi Temizleyici (Örn: "Fenerbahçe" -> "fenerbahce")
         function normalizeForFolder(text) {
             const trMap = { 'ç':'c', 'ğ':'g', 'ş':'s', 'ü':'u', 'ı':'i', 'ö':'o', 'Ç':'c', 'Ğ':'g', 'Ş':'s', 'Ü':'u', 'İ':'i', 'Ö':'o' };
             for(let key in trMap) { text = text.replace(new RegExp(key, 'g'), trMap[key]); }
             return text.toLowerCase().replace(/[^a-z0-9]/g, '-').replace(/-+/g, '-').replace(/^-|-$/g, '');
         }
 
-        // AKILLI LOGO MOTORU (V28)
+        // 🗺️ YEREL DOSYA HARİTASI (Burayı kendi logolarına göre doldur!)
+        const localLogoMap = {
+            "arsenal": "Arsenal_FC.svg",
+            "manchester city, man city": "Manchester_City_FC_badge.svg",
+            "manchester united, man united": "Manchester_United_FC_crest.svg",
+            "real madrid": "Real_Madrid_CF.svg",
+            "barcelona, barça": "FC_Barcelona.svg",
+            "bayern münih, bayern munich": "FC_Bayern_München_logo.svg",
+            "galatasaray, gs": "Galatasaray_Sports_Club_Logo.png",
+            "fenerbahçe, fenerbahce, fb": "Fenerbahçe_SK.png",
+            "beşiktaş, besiktas, bjk": "Besiktas_JK.png",
+            "trabzonspor, ts": "Trabzonspor.png"
+        };
+
+        // AKILLI LOGO MOTORU
         function getTeamLogo(name) {
             let lowerName = name.toLocaleLowerCase('tr-TR').trim();
             
-            // 1. Manuel Yüklenenleri Kontrol Et (Her şeyi ezer)
             if (manualLogos[lowerName]) return manualLogos[lowerName];
 
-            // 2. Ayarları Oku
             const source = document.getElementById('logoSourceInput') ? document.getElementById('logoSourceInput').value : 'wiki';
 
-            // Eğer "Yerel Klasör" seçiliyse, logolar klasörüne yönlendir:
             if(source === 'local') {
-                return "logolar/" + normalizeForFolder(name) + ".png";
+                // 1. Önce özel haritada ara (Kesin isimler)
+                for (let keys in localLogoMap) {
+                    let aliases = keys.split(',');
+                    for (let alias of aliases) { 
+                        if (lowerName === alias.trim() || lowerName.includes(alias.trim())) { 
+                            return "logolar/" + localLogoMap[keys]; 
+                        } 
+                    }
+                }
+                // 2. Haritada yoksa, adını standartlaştırıp .png dene (Yedek)
+                return "logolar/" + normalizeForFolder(lowerName) + ".png";
             }
 
-            // 3. Değilse Eski Wiki Sistemini Kullan
+            // WIKI MODU (Yedek İnternet Veritabanı)
             const wikis = {
                 "galatasaray, gs": "upload.wikimedia.org/wikipedia/commons/f/f6/Galatasaray_Sports_Club_Logo.png",
                 "fenerbahçe, fenerbahce, fb": "upload.wikimedia.org/wikipedia/tr/8/86/Fenerbah%C3%A7e_SK.png",
                 "beşiktaş, besiktas, bjk": "upload.wikimedia.org/wikipedia/commons/0/08/Be%C5%9Fikta%C5%9F_Logo_Be%C5%9Fikta%C5%9F_Amblem_Be%C5%9Fikta%C5%9F_BJK.png",
                 "trabzonspor, ts": "upload.wikimedia.org/wikipedia/tr/a/ab/TrabzonsporAmblemi.png",
-                "başakşehir, basaksehir": "upload.wikimedia.org/wikipedia/tr/b/b3/Medipol_Ba%C5%9Fak%C5%9Fehir_FK_logosu.png",
                 "arsenal": "upload.wikimedia.org/wikipedia/en/5/53/Arsenal_FC.svg",
                 "manchester city, man city": "upload.wikimedia.org/wikipedia/en/e/eb/Manchester_City_FC_badge.svg",
                 "real madrid": "upload.wikimedia.org/wikipedia/en/5/56/Real_Madrid_CF.svg",
-                "barcelona, barça, barca": "upload.wikimedia.org/wikipedia/en/4/47/FC_Barcelona_%28crest%29.svg",
-                "juventus, juve": "upload.wikimedia.org/wikipedia/commons/1/15/Juventus_FC_2017_logo.svg",
-                "milan, ac milan": "upload.wikimedia.org/wikipedia/commons/d/d0/Logo_of_AC_Milan.svg",
-                "bayern münih, bayern munich, bayern": "upload.wikimedia.org/wikipedia/commons/1/1b/FC_Bayern_M%C3%BCnchen_logo_%282017%29.svg",
-                "psg, paris saint-germain": "upload.wikimedia.org/wikipedia/en/a/a7/Paris_Saint-Germain_F.C..svg"
+                "barcelona, barça": "upload.wikimedia.org/wikipedia/en/4/47/FC_Barcelona_%28crest%29.svg",
+                "bayern münih, bayern munich": "upload.wikimedia.org/wikipedia/commons/1/1b/FC_Bayern_M%C3%BCnchen_logo_%282017%29.svg"
             };
             for (let keys in wikis) {
                 let aliases = keys.split(',');
@@ -471,7 +476,7 @@ Bayern Münih | (E) | 15 Mart</textarea>
                 const lowerName = teamName.toLocaleLowerCase('tr-TR');
                 manualLogos[lowerName] = reader.result; 
                 document.getElementById('manualTeamName').value = ''; 
-                alert(`${teamName} logosu eklendi!`);
+                alert(`${teamName} logosu anlık eklendi!`);
                 updateContent(); 
             };
             if(event.target.files[0]) reader.readAsDataURL(event.target.files[0]);
