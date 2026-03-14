@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Skor Ağı İçerik Motoru - V36</title>
+    <title>Skor Ağı İçerik Motoru - V37 Reels Kapağı</title>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800;900&display=swap" rel="stylesheet">
     <style>
@@ -49,7 +49,7 @@
         .theme-uecl { --primary-color: #00B140; --overlay-dark: rgba(0,30,10,0.95); --overlay-light: rgba(0,15,5,0.4); }
         .theme-champ { --primary-color: #FFD700; --overlay-dark: rgba(30,20,0,0.95); --overlay-light: rgba(40,30,0,0.4); }
 
-        .canvas-overlay { position: absolute; top: 0; left: 0; right: 0; bottom: 0; z-index: 1; transition: background 0.3s; }
+        .canvas-overlay { position: absolute; top: 0; left: 0; right: 0; bottom: 0; z-index: 1; transition: background 0.3s; pointer-events: none; }
         .mode-bottom .canvas-overlay { background: linear-gradient(to top, var(--overlay-dark) 0%, var(--overlay-light) 40%, transparent 70%); }
         .mode-center .canvas-overlay { background: radial-gradient(circle at center, rgba(0,0,0,0.4) 0%, var(--overlay-dark) 100%); }
         .mode-side .canvas-overlay { background: linear-gradient(to right, var(--overlay-dark) 0%, var(--overlay-light) 45%, transparent 75%); }
@@ -69,17 +69,25 @@
         /* --- DÜZEN YÖNETİCİLERİ --- */
         .layout-wrapper { position: absolute; z-index: 2; display: none; }
         .layout-wrapper.active { display: flex; }
+        
         .plate-bottom { position: absolute; left: 0; right: 0; margin: 0 auto; width: 900px; background: var(--plate-bg); backdrop-filter: blur(25px); border: 1px solid var(--plate-border); border-top: 3px solid var(--primary-color); border-radius: 40px; padding: 50px 40px; flex-direction: column; align-items: center; box-shadow: 0 30px 60px rgba(0,0,0,0.7); }
         .format-post .plate-bottom { bottom: 120px; }
         .format-story .plate-bottom { bottom: 250px; }
+        
         .league-badge-container { position: absolute; top: -60px; left: 0; right: 0; margin: 0 auto; width: 120px; height: 120px; background: #0f0f0f; border: 2px solid var(--plate-border); border-radius: 25px; display: flex; justify-content: center; align-items: center; box-shadow: 0 15px 30px rgba(0,0,0,0.8); z-index: 5; overflow:hidden;}
         .league-badge-container img { width: 80%; height: 80%; object-fit: contain; transition: filter 0.3s; flex-shrink: 0; aspect-ratio: 1/1; }
+        
         .plate-center { position: absolute; left: 0; right: 0; top: 0; bottom: 0; margin: auto; height: fit-content; width: 920px; max-height: 94%; background: var(--plate-bg); backdrop-filter: blur(25px); border: 1px solid var(--plate-border); border-top: 5px solid var(--primary-color); border-radius: 40px; padding: 50px 40px; flex-direction: column; align-items: center; box-shadow: 0 40px 80px rgba(0,0,0,0.8); overflow: hidden; transition: padding 0.3s; }
         .injury-mode { border-top: 5px solid #ff3333 !important; }
         .compact-padding { padding: 30px 40px !important; } 
+        
         .plate-side { top: 0; left: 0; width: 100%; height: 100%; }
         .plate-news { position: absolute; left: 0; right: 0; top: 0; bottom: 0; margin: auto; height: fit-content; width: 960px; background: rgba(15,15,15,0.8); backdrop-filter: blur(30px); border: 1px solid var(--plate-border); border-radius: 30px; box-shadow: 0 40px 100px rgba(0,0,0,0.9); flex-direction: column; overflow: hidden; }
         .plate-newspaper { position: absolute; top: 0; left: 0; width: 100%; height: 100%; padding: 60px; flex-direction: column; color: #111; }
+        
+        /* 🖼️ YENİ: BOŞ ŞABLON (REELS KAPAĞI) İÇİN ŞEFFAF LAYOUT */
+        .plate-empty { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: transparent; border: none; box-shadow: none; pointer-events: none; }
+
         .view-block { display: none; width: 100%; }
         .view-block.active { display: block; }
         .center-title { font-size: 48px; font-weight: 900; text-align: center; margin-bottom: 30px; text-transform: uppercase; letter-spacing: 2px; color: var(--primary-color); }
@@ -96,7 +104,7 @@
         .md-combined-item { display: flex; align-items: center; gap: 8px; color: var(--primary-color); font-weight: 800; font-size: 18px; letter-spacing: 0.5px; }
         .md-combined-divider { width: 2px; height: 18px; background: var(--primary-color); opacity: 0.4; }
 
-        /* --- ŞABLON TASARIMLARI (BASIKLIK ÇÖZÜLDÜ) --- */
+        /* --- SIKIŞTIRILMIŞ ŞABLON CSS --- */
         .lineup-container{display:flex;justify-content:space-between;width:100%} .lineup-col{width:48%;display:flex;flex-direction:column;align-items:center} .lineup-logo{width:140px;height:140px;flex-shrink:0;aspect-ratio:1/1;object-fit:contain;margin-bottom:25px;transition:filter 0.3s;} .lineup-list{display:flex;flex-direction:column;gap:10px;width:100%} .lineup-player-row{display:flex;align-items:center;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.05);padding:8px 15px;border-radius:12px;width:100%;box-sizing:border-box;box-shadow:inset 0 0 10px rgba(0,0,0,.2)} .lineup-player-row .num{background:var(--primary-color);color:#fff;width:40px;height:40px;display:flex;justify-content:center;align-items:center;border-radius:50%;font-weight:900;font-size:20px;margin-right:15px;flex-shrink:0;box-shadow:0 3px 8px rgba(0,0,0,.5)} .lineup-player-row .name{font-size:24px;font-weight:700;color:#fff;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis} .lineup-col:last-child .lineup-player-row{flex-direction:row-reverse} .lineup-col:last-child .lineup-player-row .num{margin-right:0;margin-left:15px}
         .tweet-card{background:rgba(15,15,15,.8);backdrop-filter:blur(25px);border:1px solid var(--plate-border);border-left:8px solid var(--primary-color);border-radius:25px;padding:40px 50px;width:100%;box-shadow:0 20px 50px rgba(0,0,0,.8);box-sizing:border-box} .tw-header{display:flex;align-items:center;gap:20px;margin-bottom:25px} .tw-avatar{width:90px;height:90px;flex-shrink:0;border-radius:50%;object-fit:cover;border:3px solid var(--plate-border)} .tw-names{display:flex;flex-direction:column} .tw-name{font-size:34px;font-weight:900;color:#fff;display:flex;align-items:center;gap:8px} .tw-verified{color:var(--primary-color);font-size:28px} .tw-handle{font-size:24px;font-weight:600;color:#aaa} .tw-body{font-size:38px;font-weight:600;line-height:1.4;color:#fff;margin-bottom:25px;word-wrap:break-word;overflow-wrap:break-word;white-space:pre-wrap} .tw-footer{font-size:22px;font-weight:600;color:#888;border-top:1px solid rgba(255,255,255,.1);padding-top:20px}
         .matchup-list{display:flex;flex-direction:column;gap:20px;width:100%} .matchup-card{display:flex;justify-content:space-between;align-items:center;padding:20px 30px;background:rgba(0,0,0,.6);border:1px solid rgba(255,255,255,.1);border-radius:20px;box-shadow:inset 0 0 20px rgba(0,0,0,.5)} .m-team{display:flex;align-items:center;gap:15px;width:42%} .m-team.away{justify-content:flex-end} .m-logo{width:75px;height:75px;flex-shrink:0;aspect-ratio:1/1;object-fit:contain;transition:filter 0.3s;} .m-name{font-size:28px;font-weight:900;line-height:1.1;text-transform:uppercase;text-shadow:0 5px 10px rgba(0,0,0,.5);flex:1;word-wrap:break-word} .m-team:not(.away) .m-name{text-align:left} .m-team.away .m-name{text-align:right} .m-vs{font-size:22px;font-weight:900;color:#fff;background:var(--primary-color);padding:10px 20px;border-radius:12px;text-transform:uppercase;letter-spacing:2px;box-shadow:0 5px 15px rgba(0,0,0,.5);text-align:center;flex-shrink:0;z-index:2}
@@ -160,6 +168,7 @@
                 <option value="quote">21. Flaş Röportaj 🎙️</option>
                 <option value="injury">22. Sakatlık Raporu 🚑</option>
                 <option value="transfer">23. Transfer Haberi 🤝</option>
+                <option value="empty" style="color:var(--primary-color); font-weight:bold;">24. Boş Şablon (Reels Kapağı) 🖼️</option>
             </select>
         </div>
 
@@ -192,14 +201,20 @@
             </select>
         </div>
 
+        <div id="emptyControls" class="control-group hidden-control" style="border-color:var(--primary-color);">
+            <label style="color: var(--primary-color);">REELS KAPAK MODU</label>
+            <p style="font-size: 12px; color: #ccc; line-height: 1.5;">Bu şablonda tüm cam paneller gizlenir. Sadece yüklediğiniz arka plan fotoğrafı ve aşağıdan konumunu belirleyeceğiniz "Filigran (Skor Ağı)" yazısı görünür. Instagram Reels kapaklarınız için kusursuzdur.</p>
+        </div>
+
         <div id="teamLogosControl" class="control-group hidden-control">
             <label>Kutu Üstü Lig Logosu Yükle</label>
             <input type="file" accept="image/*" onchange="loadImage(event, 'leagueBadgeImg')">
+            <small style="color:var(--primary-color); display:block; margin-top:5px;">Not: Maç Günü (Matchday) gibi şablonlarda takım logoları isimden otomatik çekilir.</small>
         </div>
         
         <div id="manualTeamLogosControl" class="control-group hidden-control">
-            <label>Ev Sahibi Logo (Manuel)</label><input type="file" accept="image/*" onchange="loadImage(event, 'homeLogo')">
-            <label style="margin-top: 10px;">Deplasman Logo (Manuel)</label><input type="file" accept="image/*" onchange="loadImage(event, 'awayLogo')">
+            <label>Ev Sahibi Logo (Manuel Özel Yükleme)</label><input type="file" accept="image/*" onchange="loadImage(event, 'homeLogo')">
+            <label style="margin-top: 10px;">Deplasman Logo (Manuel Özel Yükleme)</label><input type="file" accept="image/*" onchange="loadImage(event, 'awayLogo')">
         </div>
 
         <div id="matchdayControls" class="control-group hidden-control">
@@ -223,7 +238,7 @@
             <label>Üst Etiket</label><input type="text" id="newsBadgeInput" value="SON DAKİKA" oninput="updateContent()">
             <label style="margin-top: 10px;">Görsel</label><input type="file" accept="image/*" onchange="loadImage(event, 'newsImg')">
             <label style="margin-top: 10px;">Başlık</label><input type="text" id="newsTitleInput" value="MOURINHO'DAN FLAŞ SÖZLER!" oninput="updateContent()">
-            <label style="margin-top: 10px;">Haber Metni</label>
+            <label style="margin-top: 10px;">Haber Metni (Kısa yazıp YZ ile geliştirebilirsiniz)</label>
             <textarea id="newsBodyInput" rows="5" oninput="updateContent()">Icardi sakatlandı</textarea>
             <button type="button" class="ai-btn" onclick="enhanceWithAI('newsBodyInput')">✨ YZ ile Metni Geliştir</button>
         </div>
@@ -358,9 +373,8 @@ Arsenal | 22:00 | Manchester City</textarea>
         </div>
 
         <div id="statsControls" class="control-group hidden-control">
-            <label>1. Veri (Başlık | Ev | Dep | Yüzde)</label><input type="text" id="s1Input" value="TOPLA OYNAMA | %60 | %40 | 60" oninput="updateContent()">
-            <label style="margin-top: 5px;">2. Veri</label><input type="text" id="s2Input" value="TOPLAM ŞUT | 15 | 8 | 65" oninput="updateContent()">
-            <label style="margin-top: 5px;">3. Veri</label><input type="text" id="s3Input" value="İSABETLİ PAS | 450 | 320 | 58" oninput="updateContent()">
+            <label>Veriler</label><input type="text" id="s1Input" value="TOPLA OYNAMA | %60 | %40 | 60" oninput="updateContent()"><input type="text" id="s2Input" value="TOPLAM ŞUT | 15 | 8 | 65" oninput="updateContent()" style="margin-top:5px;">
+            <input type="text" id="s3Input" value="İSABETLİ PAS | 450 | 320 | 58" oninput="updateContent()" style="margin-top:5px;">
         </div>
 
         <div id="motmControls" class="control-group hidden-control">
@@ -377,8 +391,13 @@ Arsenal | 22:00 | Manchester City</textarea>
             <label style="margin-top: 10px;">Ünvan</label><input type="text" id="quoteRoleInput" value="Teknik Direktör" oninput="updateContent()">
         </div>
 
+        <div id="injuryControls" class="control-group hidden-control">
+            <label>Başlık</label><input type="text" id="injuryTitleInput" value="KAMP KADROSUNDA YOK" oninput="updateContent()">
+            <label style="margin-top: 10px;">Oyuncular</label><textarea id="injuryListInput" rows="4" oninput="updateContent()">Icardi | Sakatlık</textarea>
+        </div>
+
         <div id="transferControls" class="control-group hidden-control">
-            <label>Resim (PNG)</label><input type="file" accept="image/*" onchange="loadImage(event, 'transferPlayerImg')">
+            <label>Resim</label><input type="file" accept="image/*" onchange="loadImage(event, 'transferPlayerImg')">
             <label style="margin-top: 10px;">Etiket</label><input type="text" id="trTagInput" value="ÖZEL HABER" oninput="updateContent()">
             <label style="margin-top: 10px;">İsim</label><input type="text" id="trNameInput" value="V. OSIMHEN" oninput="updateContent()">
             <label style="margin-top: 10px;">Detay 1</label><input type="text" id="trDet1Input" value="Bedel | Kiralık" oninput="updateContent()">
@@ -409,11 +428,16 @@ Arsenal | 22:00 | Manchester City</textarea>
             <button class="download-btn btn-vid" id="vidBtn" onclick="downloadVideo()">🎬 VİDEO</button>
         </div>
     </div>
+
     <div class="preview-container">
         <div class="canvas-wrapper wrapper-post" id="previewWrapper">
             <div class="canvas-area format-post theme-default mode-bottom" id="exportCanvas">
                 <div class="canvas-overlay"></div>
                 
+                <div id="layout-empty" class="layout-wrapper plate-empty">
+                    <div id="view-empty" class="view-block"></div>
+                </div>
+
                 <div id="layout-bottom" class="layout-wrapper plate-bottom active">
                     <div class="league-badge-container" id="leagueBadgeDisplay"><img id="leagueBadgeImg" src="https://upload.wikimedia.org/wikipedia/tr/thumb/b/b8/UEFA_%C5%9Eampiyonlar_Ligi_logosu.svg/150px-UEFA_%C5%9Eampiyonlar_Ligi_logosu.svg.png" crossorigin="anonymous"></div>
                     
@@ -485,7 +509,6 @@ Arsenal | 22:00 | Manchester City</textarea>
             </div>
         </div>
     </div>
-
     <script>
         let manualLogos = {};
         let lastMdHome = "";
@@ -629,7 +652,6 @@ Arsenal | 22:00 | Manchester City</textarea>
             handleTitle('injuryTitleInput', 'displayInjuryTitle');
             handleTitle('mdTitleInput', 'displayMdTitle');
 
-            // MAÇ GÜNÜ
             if(document.getElementById('mdHomeInput')) {
                 const currentMdHome = document.getElementById('mdHomeInput').value;
                 const currentMdAway = document.getElementById('mdAwayInput').value;
@@ -657,7 +679,6 @@ Arsenal | 22:00 | Manchester City</textarea>
                 } else { combinedPill.style.display = 'none'; }
             }
 
-            // ANTI CRASH GÜVENCELİ DİĞER ŞABLONLAR
             if(document.getElementById('pitchInput')) { let pitchHtml = ''; document.getElementById('pitchInput').value.split('\n').filter(r => r.trim() !== '').forEach(row => { let players = row.split(',').map(p => `<div class="player-node">${p.trim()}</div>`).join(''); pitchHtml += `<div class="formation-row">${players}</div>`; }); document.getElementById('displayPitch').innerHTML = pitchHtml; }
             if(document.getElementById('mvNameInput')) { document.getElementById('displayMvName').innerText = document.getElementById('mvNameInput').value; document.getElementById('displayMvOld').innerText = document.getElementById('mvOldInput').value; let trend = document.getElementById('mvTrendInput').value; let newVal = document.getElementById('mvNewInput').value; if(trend === 'up') { document.getElementById('displayMvNew').className = 'market-new trend-up'; document.getElementById('displayMvNew').innerHTML = `${newVal} <span style="font-size:50px;">▲</span>`; } else { document.getElementById('displayMvNew').className = 'market-new trend-down'; document.getElementById('displayMvNew').innerHTML = `${newVal} <span style="font-size:50px;">▼</span>`; } }
             if(document.getElementById('radarInput')) { let radarHtml = ''; document.getElementById('radarInput').value.split('\n').filter(r => r.trim() !== '').forEach(row => { const cols = row.split('|').map(c => c.trim()); if(cols.length >= 3) { radarHtml += `<div class="radar-item"><div class="radar-opp"><img src="${getTeamLogo(cols[0])}" crossorigin="anonymous" style="width:50px;height:50px;flex-shrink:0;aspect-ratio:1/1;object-fit:contain;"> ${cols[0]} <span style="color:#aaa;font-size:24px;">${cols[1]}</span></div><div class="radar-date">${cols[2]}</div></div>`; } }); document.getElementById('displayRadar').innerHTML = radarHtml; }
@@ -681,17 +702,10 @@ Arsenal | 22:00 | Manchester City</textarea>
             if(document.getElementById('trTagInput')) { 
                 document.getElementById('displayTrTag').innerText = document.getElementById('trTagInput').value; 
                 document.getElementById('displayTrName').innerText = document.getElementById('trNameInput').value; 
-                
                 const det1Val = document.getElementById('trDet1Input').value;
-                if(det1Val.includes('|')){ const p = det1Val.split('|'); document.getElementById('displayTrDet1').innerHTML = `${p[0].trim()}: <span>${p[1].trim()}</span>`; document.getElementById('displayTrDet1').style.display = 'block'; } 
-                else if (det1Val.trim() !== '') { document.getElementById('displayTrDet1').innerHTML = `<span>${det1Val}</span>`; document.getElementById('displayTrDet1').style.display = 'block'; } 
-                else { document.getElementById('displayTrDet1').style.display = 'none'; }
-
+                if(det1Val.includes('|')){ const p = det1Val.split('|'); document.getElementById('displayTrDet1').innerHTML = `${p[0].trim()}: <span>${p[1].trim()}</span>`; document.getElementById('displayTrDet1').style.display = 'block'; } else if (det1Val.trim() !== '') { document.getElementById('displayTrDet1').innerHTML = `<span>${det1Val}</span>`; document.getElementById('displayTrDet1').style.display = 'block'; } else { document.getElementById('displayTrDet1').style.display = 'none'; }
                 const det2Val = document.getElementById('trDet2Input').value;
-                if(det2Val.includes('|')){ const p = det2Val.split('|'); document.getElementById('displayTrDet2').innerHTML = `${p[0].trim()}: <span>${p[1].trim()}</span>`; document.getElementById('displayTrDet2').style.display = 'block'; } 
-                else if (det2Val.trim() !== '') { document.getElementById('displayTrDet2').innerHTML = `<span>${det2Val}</span>`; document.getElementById('displayTrDet2').style.display = 'block'; } 
-                else { document.getElementById('displayTrDet2').style.display = 'none'; }
-                
+                if(det2Val.includes('|')){ const p = det2Val.split('|'); document.getElementById('displayTrDet2').innerHTML = `${p[0].trim()}: <span>${p[1].trim()}</span>`; document.getElementById('displayTrDet2').style.display = 'block'; } else if (det2Val.trim() !== '') { document.getElementById('displayTrDet2').innerHTML = `<span>${det2Val}</span>`; document.getElementById('displayTrDet2').style.display = 'block'; } else { document.getElementById('displayTrDet2').style.display = 'none'; }
                 document.getElementById('displayTrDesc').innerText = document.getElementById('trDescInput').value; 
             }
 
@@ -797,6 +811,14 @@ Arsenal | 22:00 | Manchester City</textarea>
                 canvas.className = `canvas-area ${formatCls} ${theme} mode-newspaper`;
                 document.getElementById('layout-newspaper').classList.add('active');
                 document.getElementById('newspaperControls').classList.remove('hidden-control');
+            }
+            else if (template === 'empty') {
+                canvas.className = `canvas-area ${formatCls} ${theme} mode-center`;
+                document.getElementById('layout-empty').classList.add('active');
+                document.getElementById('view-empty').classList.add('active');
+                document.getElementById('emptyControls').classList.remove('hidden-control');
+                document.getElementById('teamLogosControl').classList.add('hidden-control');
+                if(manualLogoPanel) manualLogoPanel.style.display = 'none';
             }
             updateContent();
         }
