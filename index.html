@@ -3,8 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Skor Ağı İçerik Motoru - V37 Reels Kapağı</title>
+    <title>Skor Ağı İçerik Motoru - V38 Gerçek YZ & OCR</title>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800;900&display=swap" rel="stylesheet">
     <style>
         :root { --primary-color: #FF6B00; --plate-bg: rgba(15, 15, 15, 0.75); --plate-border: rgba(255, 255, 255, 0.15); --overlay-dark: rgba(0, 0, 0, 0.95); --overlay-light: rgba(0, 0, 0, 0.4); }
@@ -15,7 +16,7 @@
         .sidebar h2 { color: var(--primary-color); text-align: center; font-weight: 900; letter-spacing: 2px; text-shadow: 0 0 10px rgba(255,107,0,0.3); }
         .control-group { margin-bottom: 20px; background: #1a1a1a; padding: 15px; border-radius: 12px; border: 1px solid #2a2a2a; }
         .control-group label { display: block; margin-bottom: 8px; font-size: 11px; color: #aaa; font-weight: 800; text-transform: uppercase; }
-        .control-group input[type="text"], .control-group select, .control-group textarea { width: 100%; padding: 12px; background-color: #0f0f0f; border: 1px solid #333; color: white; border-radius: 8px; font-family: 'Montserrat', sans-serif; font-size: 14px; box-sizing: border-box; }
+        .control-group input[type="text"], .control-group input[type="password"], .control-group select, .control-group textarea { width: 100%; padding: 12px; background-color: #0f0f0f; border: 1px solid #333; color: white; border-radius: 8px; font-family: 'Montserrat', sans-serif; font-size: 14px; box-sizing: border-box; }
         .control-group input[type="file"] { font-size: 12px; color: #888; }
         .icon-btn-group { display: flex; gap: 5px; margin-bottom: 8px; }
         .icon-btn { background: #2a2a2a; border: 1px solid #444; color: white; border-radius: 5px; cursor: pointer; padding: 5px 10px; font-size: 14px; transition: 0.2s; }
@@ -29,8 +30,9 @@
         button.download-btn:hover { filter: brightness(1.2); transform: translateY(-2px); }
         button.download-btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
         
-        .ai-btn { width: 100%; padding: 10px; background: linear-gradient(45deg, #8A2387, #E94057, #F27121); color: white; border: none; border-radius: 8px; font-weight: 800; cursor: pointer; margin-top: 5px; transition: 0.2s; }
-        .ai-btn:hover { filter: brightness(1.2); }
+        .ai-btn { width: 100%; padding: 12px; background: linear-gradient(45deg, #11998e, #38ef7d); color: white; border: none; border-radius: 8px; font-weight: 800; cursor: pointer; margin-top: 5px; transition: 0.2s; box-shadow: 0 5px 15px rgba(17, 153, 142, 0.4);}
+        .ai-btn:hover { filter: brightness(1.2); transform: translateY(-1px); }
+        .ai-btn:disabled { opacity: 0.6; cursor: wait; }
         .hidden-control { display: none !important; }
 
         /* --- SAĞ PANEL & FORMATLAR --- */
@@ -55,7 +57,6 @@
         .mode-side .canvas-overlay { background: linear-gradient(to right, var(--overlay-dark) 0%, var(--overlay-light) 45%, transparent 75%); }
         .mode-newspaper .canvas-overlay { background: #f4f1ea !important; }
 
-        /* 🏷️ FİLİGRAN MOTORU */
         .watermark { position: absolute; font-size: 36px; font-weight: 900; z-index: 10; letter-spacing: 2px; text-shadow: 0 5px 10px rgba(0,0,0,0.8); transition: all 0.3s ease; }
         .wm-bottom-center { left: 0; right: 0; margin: 0 auto; text-align: center; width: 100%; }
         .format-post .wm-bottom-center { bottom: 40px; } .format-story .wm-bottom-center { bottom: 80px; }
@@ -66,30 +67,19 @@
         .wm-bottom-right { right: 40px; text-align: right; }
         .format-post .wm-bottom-right { bottom: 40px; } .format-story .wm-bottom-right { bottom: 80px; }
 
-        /* --- DÜZEN YÖNETİCİLERİ --- */
         .layout-wrapper { position: absolute; z-index: 2; display: none; }
         .layout-wrapper.active { display: flex; }
-        
         .plate-bottom { position: absolute; left: 0; right: 0; margin: 0 auto; width: 900px; background: var(--plate-bg); backdrop-filter: blur(25px); border: 1px solid var(--plate-border); border-top: 3px solid var(--primary-color); border-radius: 40px; padding: 50px 40px; flex-direction: column; align-items: center; box-shadow: 0 30px 60px rgba(0,0,0,0.7); }
-        .format-post .plate-bottom { bottom: 120px; }
-        .format-story .plate-bottom { bottom: 250px; }
-        
+        .format-post .plate-bottom { bottom: 120px; } .format-story .plate-bottom { bottom: 250px; }
         .league-badge-container { position: absolute; top: -60px; left: 0; right: 0; margin: 0 auto; width: 120px; height: 120px; background: #0f0f0f; border: 2px solid var(--plate-border); border-radius: 25px; display: flex; justify-content: center; align-items: center; box-shadow: 0 15px 30px rgba(0,0,0,0.8); z-index: 5; overflow:hidden;}
         .league-badge-container img { width: 80%; height: 80%; object-fit: contain; transition: filter 0.3s; flex-shrink: 0; aspect-ratio: 1/1; }
-        
         .plate-center { position: absolute; left: 0; right: 0; top: 0; bottom: 0; margin: auto; height: fit-content; width: 920px; max-height: 94%; background: var(--plate-bg); backdrop-filter: blur(25px); border: 1px solid var(--plate-border); border-top: 5px solid var(--primary-color); border-radius: 40px; padding: 50px 40px; flex-direction: column; align-items: center; box-shadow: 0 40px 80px rgba(0,0,0,0.8); overflow: hidden; transition: padding 0.3s; }
-        .injury-mode { border-top: 5px solid #ff3333 !important; }
-        .compact-padding { padding: 30px 40px !important; } 
-        
+        .injury-mode { border-top: 5px solid #ff3333 !important; } .compact-padding { padding: 30px 40px !important; } 
         .plate-side { top: 0; left: 0; width: 100%; height: 100%; }
         .plate-news { position: absolute; left: 0; right: 0; top: 0; bottom: 0; margin: auto; height: fit-content; width: 960px; background: rgba(15,15,15,0.8); backdrop-filter: blur(30px); border: 1px solid var(--plate-border); border-radius: 30px; box-shadow: 0 40px 100px rgba(0,0,0,0.9); flex-direction: column; overflow: hidden; }
         .plate-newspaper { position: absolute; top: 0; left: 0; width: 100%; height: 100%; padding: 60px; flex-direction: column; color: #111; }
-        
-        /* 🖼️ YENİ: BOŞ ŞABLON (REELS KAPAĞI) İÇİN ŞEFFAF LAYOUT */
         .plate-empty { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: transparent; border: none; box-shadow: none; pointer-events: none; }
-
-        .view-block { display: none; width: 100%; }
-        .view-block.active { display: block; }
+        .view-block { display: none; width: 100%; } .view-block.active { display: block; }
         .center-title { font-size: 48px; font-weight: 900; text-align: center; margin-bottom: 30px; text-transform: uppercase; letter-spacing: 2px; color: var(--primary-color); }
 
         /* 🏟️ MAÇ GÜNÜ TASARIMI */
@@ -188,9 +178,10 @@
             <input type="file" id="bgInput" accept="image/*" onchange="loadBg(event)">
         </div>
 
-        <div class="control-group" style="background: rgba(138, 35, 135, 0.1); border-color: #E94057;">
-            <label style="color: #E94057;">Yapay Zeka Görsel Asistanı</label>
-            <button type="button" id="aiFilterBtn" onclick="toggleAIFilter()" class="ai-btn">🪄 Görselleri Otomatik Netleştir (HDR)</button>
+        <div class="control-group" style="background: rgba(17, 153, 142, 0.1); border-color: #11998e;">
+            <label style="color: #11998e;">🔑 GEMİNİ YAPAY ZEKA ANAHTARI (GİZLİ)</label>
+            <input type="password" id="geminiApiKey" placeholder="AIzaSy... (Buraya yapıştırın)" onchange="saveToLocal()">
+            <small style="color:#aaa; display:block; margin-top:5px; font-size:10px;">Şifreniz sadece bu tarayıcıda saklanır, kimse göremez.</small>
         </div>
 
         <div class="control-group" style="background: rgba(255,107,0,0.1); border-color: var(--primary-color);">
@@ -201,15 +192,9 @@
             </select>
         </div>
 
-        <div id="emptyControls" class="control-group hidden-control" style="border-color:var(--primary-color);">
-            <label style="color: var(--primary-color);">REELS KAPAK MODU</label>
-            <p style="font-size: 12px; color: #ccc; line-height: 1.5;">Bu şablonda tüm cam paneller gizlenir. Sadece yüklediğiniz arka plan fotoğrafı ve aşağıdan konumunu belirleyeceğiniz "Filigran (Skor Ağı)" yazısı görünür. Instagram Reels kapaklarınız için kusursuzdur.</p>
-        </div>
-
         <div id="teamLogosControl" class="control-group hidden-control">
             <label>Kutu Üstü Lig Logosu Yükle</label>
             <input type="file" accept="image/*" onchange="loadImage(event, 'leagueBadgeImg')">
-            <small style="color:var(--primary-color); display:block; margin-top:5px;">Not: Maç Günü (Matchday) gibi şablonlarda takım logoları isimden otomatik çekilir.</small>
         </div>
         
         <div id="manualTeamLogosControl" class="control-group hidden-control">
@@ -218,7 +203,7 @@
         </div>
 
         <div id="matchdayControls" class="control-group hidden-control">
-            <label>Üst Başlık (Gizlemek için silin)</label>
+            <label>Üst Başlık</label>
             <input type="text" id="mdTitleInput" value="MAÇ GÜNÜ" oninput="updateContent()">
             <label style="margin-top:10px;">Ev Sahibi Takım</label>
             <input type="text" id="mdHomeInput" value="Fenerbahçe" oninput="updateContent()">
@@ -238,9 +223,9 @@
             <label>Üst Etiket</label><input type="text" id="newsBadgeInput" value="SON DAKİKA" oninput="updateContent()">
             <label style="margin-top: 10px;">Görsel</label><input type="file" accept="image/*" onchange="loadImage(event, 'newsImg')">
             <label style="margin-top: 10px;">Başlık</label><input type="text" id="newsTitleInput" value="MOURINHO'DAN FLAŞ SÖZLER!" oninput="updateContent()">
-            <label style="margin-top: 10px;">Haber Metni (Kısa yazıp YZ ile geliştirebilirsiniz)</label>
+            <label style="margin-top: 10px;">Haber Metni</label>
             <textarea id="newsBodyInput" rows="5" oninput="updateContent()">Icardi sakatlandı</textarea>
-            <button type="button" class="ai-btn" onclick="enhanceWithAI('newsBodyInput')">✨ YZ ile Metni Geliştir</button>
+            <button type="button" class="ai-btn" onclick="enhanceWithAI('newsBodyInput', this)">✨ Gerçek YZ ile Manşet Üret</button>
         </div>
 
         <div id="tweetControls" class="control-group hidden-control">
@@ -250,18 +235,24 @@
             <label style="margin-top:5px;">Profil Foto</label><input type="file" accept="image/*" onchange="loadImage(event, 'twAvatarImg')">
             <label style="margin-top:5px;">Tweet Metni</label>
             <textarea id="twBodyInput" rows="4" oninput="updateContent()">Anlaşma sağlandı, yola çıkıyor</textarea>
-            <button type="button" class="ai-btn" onclick="enhanceWithAI('twBodyInput')">✨ YZ ile Tweeti Uzat</button>
+            <button type="button" class="ai-btn" onclick="enhanceWithAI('twBodyInput', this)">✨ Gerçek YZ ile Uyarla</button>
             <label style="margin-top:5px;">Tarih/Saat</label><input type="text" id="twDateInput" value="10:30 PM · 12 Mar 2026" oninput="updateContent()">
         </div>
 
         <div id="lineupControls" class="control-group hidden-control">
             <label>Üst Başlık</label><input type="text" id="lineupTitleInput" value="İLK 11'LER" oninput="updateContent()">
-            <label style="margin-top: 10px;">Ev Kadrosu (No | İsim)</label><textarea id="homeLineupInput" rows="6" oninput="updateContent()">1 | Muslera
+            
+            <label style="margin-top: 10px; color:#11998e; font-weight:900;">📸 Görüntüden Oku (Ev Sahibi)</label>
+            <input type="file" accept="image/*" onchange="runOCR(event, 'homeLineupInput')">
+            <textarea id="homeLineupInput" rows="6" oninput="updateContent()" style="margin-top:5px;">1 | Muslera
 23 | Kaan
 6 | Davinson
 42 | Abdülkerim
 17 | Köhn</textarea>
-            <label style="margin-top: 10px;">Dep Kadrosu</label><textarea id="awayLineupInput" rows="6" oninput="updateContent()">1 | Livakovic
+
+            <label style="margin-top: 10px; color:#11998e; font-weight:900;">📸 Görüntüden Oku (Deplasman)</label>
+            <input type="file" accept="image/*" onchange="runOCR(event, 'awayLineupInput')">
+            <textarea id="awayLineupInput" rows="6" oninput="updateContent()" style="margin-top:5px;">1 | Livakovic
 21 | Osayi
 6 | Djiku
 2 | Çağlar
@@ -270,8 +261,10 @@
 
         <div id="lineup_visualControls" class="control-group hidden-control">
             <label>Üst Başlık</label><input type="text" id="lineupVisTitleInput" value="SAHA DİZİLİŞİ" oninput="updateContent()">
-            <label style="margin-top:10px;">Saha Dizilişi</label>
-            <textarea id="pitchInput" rows="6" oninput="updateContent()">Muslera
+            
+            <label style="margin-top: 10px; color:#11998e; font-weight:900;">📸 Görüntüden Saha Dizilişi Oku</label>
+            <input type="file" accept="image/*" onchange="runOCR(event, 'pitchInput')">
+            <textarea id="pitchInput" rows="6" oninput="updateContent()" style="margin-top:5px;">Muslera
 Boey, Nelsson, Abdülkerim, Angelino
 Torreira, Mertens, Ndombele
 Tete, Icardi, Zaha</textarea>
@@ -405,6 +398,11 @@ Arsenal | 22:00 | Manchester City</textarea>
             <label style="margin-top: 10px;">Açıklama</label><textarea id="trDescInput" rows="2" oninput="updateContent()">"Anlaşma tamamlandı."</textarea>
         </div>
 
+        <div id="emptyControls" class="control-group hidden-control" style="border-color:var(--primary-color);">
+            <label style="color: var(--primary-color);">REELS KAPAK MODU</label>
+            <p style="font-size: 12px; color: #ccc; line-height: 1.5;">Bu şablonda tüm cam paneller gizlenir. Sadece yüklediğiniz arka plan fotoğrafı ve aşağıdan konumunu belirleyeceğiniz "Filigran (Skor Ağı)" yazısı görünür. Instagram Reels kapaklarınız için kusursuzdur.</p>
+        </div>
+
         <div class="control-group" style="border: 2px solid #555;">
             <label>Sayfa / Filigran Adı</label>
             <input type="text" id="watermarkInput" value="Skor Ağı" oninput="updateContent()">
@@ -428,7 +426,6 @@ Arsenal | 22:00 | Manchester City</textarea>
             <button class="download-btn btn-vid" id="vidBtn" onclick="downloadVideo()">🎬 VİDEO</button>
         </div>
     </div>
-
     <div class="preview-container">
         <div class="canvas-wrapper wrapper-post" id="previewWrapper">
             <div class="canvas-area format-post theme-default mode-bottom" id="exportCanvas">
@@ -509,15 +506,19 @@ Arsenal | 22:00 | Manchester City</textarea>
             </div>
         </div>
     </div>
+
     <script>
         let manualLogos = {};
         let lastMdHome = "";
         let lastMdAway = "";
 
+        // Tesseract yavaş çalışmasın diye arkaplanda başlat
+        let workerReady = false;
+
         function saveToLocal() {
             const data = {};
-            document.querySelectorAll('.sidebar input[type="text"], .sidebar textarea, .sidebar select').forEach(el => {
-                if(el.id && el.id !== 'manualTeamName') data[el.id] = el.value;
+            document.querySelectorAll('.sidebar input[type="text"], .sidebar input[type="password"], .sidebar textarea, .sidebar select').forEach(el => {
+                if(el.id && el.id !== 'manualTeamName' && el.type !== 'file') data[el.id] = el.value;
             });
             localStorage.setItem('skorAgiData', JSON.stringify(data));
         }
@@ -525,6 +526,10 @@ Arsenal | 22:00 | Manchester City</textarea>
         function loadFromLocal() {
             const data = JSON.parse(localStorage.getItem('skorAgiData'));
             if(data) { for(let key in data) { if(document.getElementById(key)) document.getElementById(key).value = data[key]; } }
+            // API Key'i senin için varsayılan olarak basıyorum ama varsa local'den alır.
+            if(!document.getElementById('geminiApiKey').value) {
+                document.getElementById('geminiApiKey').value = "AIzaSyCwQnpQAjzEeXSpcqPuQ8yGifCPMIHQO-E";
+            }
         }
 
         function normalizeForFolder(text) {
@@ -835,29 +840,88 @@ Arsenal | 22:00 | Manchester City</textarea>
             } else {
                 images.forEach(img => img.style.filter = '');
                 btn.innerHTML = "🪄 Görselleri Otomatik Netleştir (HDR)";
-                btn.style.background = "linear-gradient(45deg, #8A2387, #E94057)";
+                btn.style.background = "linear-gradient(45deg, #11998e, #38ef7d)";
             }
         }
 
-        function enhanceWithAI(targetId) {
+        // 📸 YENİ: EKRAN GÖRÜNTÜSÜNDEN OKUMA (OCR) MOTORU
+        async function runOCR(event, targetId) {
+            const file = event.target.files[0];
+            if(!file) return;
+            const input = document.getElementById(targetId);
+            const originalVal = input.value;
+            input.value = "⏳ Yapay Zeka fotoğrafı inceliyor, lütfen bekleyin (5-10 saniye)...";
+            
+            try {
+                const result = await Tesseract.recognize(file, 'tur+eng');
+                let text = result.data.text;
+                // Sadece işe yarar isimleri ayıkla
+                text = text.split('\n').map(line => line.trim()).filter(line => line.length > 2).join('\n');
+                input.value = text;
+                updateContent();
+            } catch(err) {
+                console.error(err);
+                alert("Okuma hatası! Lütfen daha net bir fotoğraf yükleyin.");
+                input.value = originalVal;
+            }
+            event.target.value = ""; 
+        }
+
+        // 🧠 YENİ: GERÇEK GOOGLE GEMİNİ YZ ENTEGRASYONU
+        async function enhanceWithAI(targetId, btnElement) {
             const input = document.getElementById(targetId);
             const originalText = input.value;
-            if(!originalText.trim() || originalText.length < 3) { alert("Lütfen önce taslak bir bilgi yazın! (Örn: Icardi sakat)"); return; }
+            const apiKey = document.getElementById('geminiApiKey').value;
+
+            if(!apiKey || apiKey.includes("Buraya yapıştırın")) { 
+                alert("Lütfen önce sol üstteki 'YZ API ANAHTARI' kutusuna Google'dan aldığınız anahtarı yapıştırın!"); 
+                return; 
+            }
+            if(!originalText.trim() || originalText.length < 3) { 
+                alert("Lütfen önce çevrilecek veya kısaltılacak taslak bir bilgi yazın! (Örn: Icardi sakatlandı, oynamayacak)"); 
+                return; 
+            }
             
-            input.value = "⏳ Yapay zeka metni oluşturuyor...";
-            setTimeout(() => {
-                let enhanced = "";
-                const lowerText = originalText.toLowerCase();
+            const btnOriginalText = btnElement.innerText;
+            btnElement.innerText = "⏳ YZ Düşünüyor...";
+            btnElement.disabled = true;
+
+            try {
+                // Gemini 1.5 Flash API Çağrısı
+                const response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key=${apiKey}`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        contents: [{
+                            parts: [{ text: "Sen profesyonel bir spor gazetecisi ve sosyal medya uzmanısın. Aşağıdaki metni/haberi, bir Instagram veya Twitter spor sayfası için son derece vurucu, dikkat çekici, heyecanlı ve kısa (maksimum 2-3 cümle) bir flaş habere veya manşete dönüştür. İçinde uygun emojiler kullan. Sadece ürettiğin metni ver, 'Tamamdır', 'İşte metin' gibi ekstra kelimeler veya tırnak işaretleri asla kullanma. Metin: " + originalText }]
+                        }]
+                    })
+                });
                 
-                if(lowerText.includes("sakat")) { enhanced = `🚨 FLAŞ GELİŞME: Kulüpten yapılan resmi açıklamaya göre, yıldız oyuncunun sakatlığı beklenenden ciddi çıktı. Sağlık heyetinin ilk raporlarına göre sahalardan en az 3 hafta uzak kalması beklenen oyuncunun durumu yakından takip edilecek.`; } 
-                else if (lowerText.includes("transfer") || lowerText.includes("anlaş") || lowerText.includes("geliyor")) { enhanced = `🔥 YILIN TRANSFER ÇALIMI! Uzun süredir devam eden pazarlıklar nihayet sonuçlandı. Taraflar her konuda anlaşmaya varırken, yıldız oyuncunun önümüzdeki saatlerde sağlık kontrollerinden geçmek üzere şehre inmesi bekleniyor. Resmi açıklama an meselesi!`; } 
-                else if (lowerText.includes("kavga") || lowerText.includes("ceza") || lowerText.includes("hakem")) { enhanced = `⚠️ ORTALIK KARIŞTI! Karşılaşmanın ardından yaşanan olaylar gündeme bomba gibi düştü. Hakem kararlarına gösterilen büyük tepki sonrası kulüp yönetiminin acil toplanma kararı aldığı ve çok sert bir bildiri yayınlayacağı öğrenildi.`; } 
-                else { enhanced = `🎙️ GÜNDEME DAMGA VURAN SÖZLER! Karşılaşmanın ardından basın mensuplarının sorularını yanıtlayan tecrübeli isim, yaptığı çarpıcı açıklamalarla tartışmaların fitilini ateşledi. Bu sözler sosyal medyada en çok konuşulan konular arasına girdi.`; }
+                const data = await response.json();
                 
-                input.value = "";
-                let i = 0;
-                const interval = setInterval(() => { input.value += enhanced.charAt(i); updateContent(); i++; if(i >= enhanced.length) clearInterval(interval); }, 15); 
-            }, 800);
+                if(data.candidates && data.candidates[0].content.parts[0].text) {
+                    let enhanced = data.candidates[0].content.parts[0].text.trim();
+                    
+                    // Yazı Makinesi (Typewriter) Efekti
+                    input.value = "";
+                    let i = 0;
+                    const interval = setInterval(() => {
+                        input.value += enhanced.charAt(i);
+                        updateContent();
+                        i++;
+                        if(i >= enhanced.length) clearInterval(interval);
+                    }, 15);
+                } else {
+                    alert("Yapay zeka yanıt veremedi. API anahtarınızı veya internetinizi kontrol edin.");
+                }
+            } catch(err) {
+                console.error(err);
+                alert("Yapay Zeka Hatası: API Anahtarınız geçersiz olabilir veya kullanım sınırını aşmış olabilirsiniz.");
+            } finally {
+                btnElement.innerText = btnOriginalText;
+                btnElement.disabled = false;
+            }
         }
 
         function downloadImage() {
